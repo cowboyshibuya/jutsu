@@ -19,3 +19,12 @@ jobs:
               spec = YAML.safe_load(File.read(File.join(path, "SKILL.md")).split("---", 3).fetch(1))
               abort path unless spec.fetch("name") == File.basename(path) && !spec.fetch("description").empty?
             end'
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix site --omit=dev
+      - run: npm run build --prefix site

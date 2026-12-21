@@ -1,0 +1,16 @@
+{
+  "name": "jutsu-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && serve dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "marked": "^18.4.2"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}

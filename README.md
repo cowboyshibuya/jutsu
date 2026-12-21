@@ -1,6 +1,6 @@
 # Jutsu
 
-[Read the field guide](docs/field-guide.html) · [Download the eight-page PDF](docs/Jutsu.pdf)
+[Website and hosting](site/README.md) · [Read the field guide](docs/field-guide.html) · [Download the eight-page PDF](docs/Jutsu.pdf)
 
 My portable toolbox for building products. Start with the problem you want to solve. Take the smallest useful piece and keep the project’s own identity.
 

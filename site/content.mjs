@@ -1,0 +1,208 @@
+export const url = "https://jutsu.cowboyshibuya.dev";
+export const repo = "https://github.com/cowboyshibuya/jutsu";
+export const description = "A portable toolbox of skills, code and design decisions for coding agents.";
+export const guides = [
+  [
+    "",
+    "Introduction",
+    description,
+    `
+A sidebar can take days to get right. When the next project starts, your agent should already know how the rows align, how the toggle works and what to test on a phone.
+
+Jutsu keeps those decisions with the implementation. You choose which parts to carry forward.
+
+## What’s inside
+
+- **[Skills](/docs/skills/)** teach an agent how to approach a task. Each folder includes instructions and, where useful, examples and checks.
+- **[Foundations](/docs/foundations/)** give you working code to adapt, from a single button to a Remotion studio.
+- **[Setup](/docs/setup/)** brings your preferred agent configuration to another machine.
+- **[The field guide](/Jutsu.pdf)** explains how the pieces fit together in eight printable pages.
+
+## Start with one task
+
+[Install a plugin](/docs/install/) and try a real correction. For example, give the interface plugin a sidebar with a long project name.
+` +
+      prompt(
+        "sidebar",
+        "Fix the overflowing project name. Preserve our typography and routes. Verify that icons stay still on hover and Escape closes the drawer.",
+      ) +
+      `
+## What stays local?
+
+Your project owns its routes, data and visual identity. Keep its exceptions in AGENTS.md or DESIGN.md. A plugin refresh changes the guidance available to your agent. You decide when to [adopt a code change](/docs/updates/).
+`,
+  ],
+  [
+    "install",
+    "Installation",
+    "Start with one plugin group. You can add the others independently.",
+    `
+## With an agent
+
+Copy this into the coding agent you use for the project.
+
+~~~text
+Read ${url}/docs/install/ and inspect this project's instructions.
+1. Check for an existing Jutsu installation and duplicate skills.
+2. Install interface@jutsu for my agent, respecting the project's installation policies. Stop if a policy blocks it.
+3. Verify that the sidebar skill is available. Add a short pointer in AGENTS.md without replacing local rules.
+~~~
+
+## Codex
+
+Run these in a terminal. Skip the first line if the marketplace is already configured.
+
+~~~sh
+codex plugin marketplace add cowboyshibuya/jutsu
+codex plugin add interface@jutsu
+codex plugin list
+~~~
+
+Start a fresh session and confirm that the skill is available. Repeat on a remote host if that is where the agent runs.
+
+## Claude Code
+
+Run these inside Claude Code.
+
+~~~text
+/plugin marketplace add cowboyshibuya/jutsu
+/plugin install interface@jutsu
+~~~
+
+Use \`/plugin\` to check the installation scope. Choose user scope for all your projects or project scope for one repository.
+
+## Other agents
+
+Copy the entire skill folder from [skills](${repo}/tree/main/skills) into the directory your agent reads. Keep assets and references beside SKILL.md. Skills that reference foundations need access to a checkout.
+
+## Add another group
+
+Replace interface in the install command with workflow, web or content. See the [skill directory](/docs/skills/) to choose a group.
+`,
+  ],
+  [
+    "use-cases",
+    "Use cases",
+    "Start from the problem you want to solve. Copy a prompt and adapt it to your project.",
+    `
+## Build a new interface
+
+Pair [custom icons](/docs/custom-icons/) with the [design system](/docs/design-system/). Let the product choose the palette and type.
+` +
+      prompt(
+        "custom-icons",
+        "Audit the entities in our navigation and search. Map each concept to one glyph. Show me the set at 14, 16 and 20 px in both themes.",
+      ) +
+      `
+## Fix a jumping menu
+
+Use [interface motion](/docs/interface-motion/) for the entrance and [shell interactions](/docs/shell-interactions/) for focus and dismissal.
+` +
+      prompt(
+        "interface-motion",
+        "Make our dropdown and right-click menu grow from their actual anchors. Check all four corners, submenu flips and reduced motion.",
+      ) +
+      `
+## Make a launch film
+
+Use [product video](/docs/product-video/) with [Remotion](/docs/motion/). Choose narration or music before timing the shots.
+` +
+      prompt(
+        "product-video",
+        "Plan a vertical walkthrough of our new search. Use a voice cue for each action, mark safe zones and render three review frames locally.",
+      ) +
+      `
+## Keep a correction
+
+Use [learn](/docs/learn/) to diagnose a recurring issue. Use [extract](/docs/extract/) to save a working example.
+` +
+      prompt(
+        "learn",
+        "Reproduce why Escape closes both the menu and drawer. Add a regression test and tell me which part belongs in the shared skill.",
+      ),
+  ],
+  [
+    "updates",
+    "Updates",
+    "Refresh guidance per installation. Review copied code in each product.",
+    `
+## Refresh skills
+
+After a release reaches your configured Git branch, refresh Codex and check the installed versions.
+
+~~~sh
+codex plugin marketplace upgrade jutsu
+codex plugin list
+~~~
+
+Start a new session. If a version is stale, check the marketplace source and branch. Run \`codex plugin add interface@jutsu\` again if needed. Install new groups separately.
+
+In Claude Code, open **/plugin → Marketplaces → jutsu → Update marketplace**. Run \`/reload-plugins\` if needed. You can also enable [automatic updates](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated).
+
+For manual copies, compare the whole skill folder with the new version and preserve local edits.
+
+## Update a project
+
+A push to Jutsu leaves the code in your projects alone. For example, if the sidebar gets a grid fix, bring that fix into each product that needs it.
+` +
+      prompt(
+        "sidebar",
+        "Compare our navigation with the current Jutsu implementation. Reproduce the long-label issue, port only the relevant fixes and rerun our checks. Keep our branding and shortcuts.",
+      ) +
+      `
+Record the source commit and local exceptions in DESIGN.md. If two apps consume one shared package, change that package once and update each consumer. Sharing colors alone does not share the implementation.
+
+## Publish a skill
+
+Add its folder to the correct plugin in [the marketplace](${repo}/blob/main/.claude-plugin/marketplace.json). Bump the affected plugin version, test its examples and publish the reviewed changes. For a registry change, rebuild the corresponding registry and commit its generated files. Verify a fresh installation before recommending adoption.
+`,
+  ],
+  [
+    "foundations",
+    "Foundations",
+    "Take the smallest implementation that solves the problem.",
+    `
+## Product components
+
+Start with the [design system](/docs/design-system/) for React 19 and Tailwind 4. Rename the package to your product scope, set a unique storage prefix and keep brand choices in identity.css. For a single interaction, follow its imports and copy only the pieces it needs.
+
+## Tokens and blocks
+
+The [UI registry](/docs/ui/) provides individual shadcn items. Use these when you already have a project and want a token check or a page header. Avoid importing two complete themes.
+
+## Video
+
+The [motion foundation](/docs/motion/) includes a runnable studio and smaller groups for existing Remotion projects. Start with the fictional sample assets, then replace them with approved product material.
+`,
+  ],
+];
+export function prompt(skill, task) {
+  return (
+    "\n\n~~~text\nUse the Jutsu " + skill + " skill (" + url + "/docs/" + skill + "/). " + task + "\n~~~\n\n"
+  );
+}
+export const examples = {
+  "adaptive-density":
+    "Fit our reports toolbar on a phone. Keep every filter reachable and check the longest locale.",
+  "explicit-titles":
+    "Make the page title answer how many invoices are overdue. Check the loading and empty states.",
+  "sortable-tables":
+    "Make the invoice columns sortable. Preserve the URL and keep missing values last in both directions.",
+  "custom-icons": "Draw a document glyph that fits our existing icons. Check the cutouts at 14 px.",
+  "interface-motion":
+    "Apply a page entrance to the outlet. Verify that typing and sorting never replay the animation.",
+  "shell-interactions":
+    "Test keyboard focus when a submenu opens inside the mobile drawer. Fix the first broken dismissal.",
+  sidebar:
+    "Align the workspace controls with the tabs. Verify the folding rail, keyboard shortcuts and mobile drawer.",
+  "product-video":
+    "Storyboard a music-led landscape launch using our existing UI. Render stills at the busiest transitions.",
+  "cowboy-mode": "Plan and implement a keyboard-accessible rename action using our existing components.",
+  "setup-project":
+    "Inspect our existing tokens and propose the smallest foundation changes. Preserve local rules.",
+  extract: "Extract our working page entrance into a private example with reduced-motion checks.",
+  learn: "Reproduce the sidebar regression and add a test before proposing a shared rule.",
+  showcase: "Show the real search component on the landing page with fixed demo data and one live action.",
+  "agent-ready-site":
+    "Audit our public documentation for missing server HTML, stale facts and broken canonical URLs.",
+};
