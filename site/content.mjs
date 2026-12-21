@@ -101,6 +101,23 @@ Leave project files unchanged. List any relevant foundation fixes separately.
 
 **Check the result.** Start a fresh session and ask which Jutsu skill file the agent would use for a sidebar fix. To bring the fix into your app, follow [Update a project](/docs/updates/#update-a-project).
 
+## Start a new project from scratch
+
+Open an empty project folder and replace the brackets with a short brief. For example, “Build Fieldnotes for researchers. I want to save a source with a note and find it again after reloading.”
+
+~~~text
+Start [project name] with Jutsu in this folder.
+It’s for [audience]. The first thing they should be able to do is [one task and its expected result].
+
+1. Check the folder and any local instructions. Preserve existing files. Ask about missing stack or design decisions that affect the first task.
+2. Follow ${url}/docs/install/ to verify or install workflow@jutsu and any other groups this task needs. Respect local installation policies.
+3. Scaffold the project with the agreed stack. Use setup-project to record run and test commands in AGENTS.md. For a UI, document the product’s visual identity in DESIGN.md.
+4. Choose only the Jutsu foundations needed for this task. Implement the first working flow and add a test for the expected result.
+5. Run the checks and build. Tell me how to start the project and try the flow myself.
+~~~
+
+**Check the result.** Follow the startup instructions and complete the task. For Fieldnotes, save a note, reload the page and search for the source. Confirm that the original note is still attached.
+
 ## Set up Jutsu in an existing project
 
 Open the repository in your coding agent. Start with the skills that fit the project. You can keep your current stack, components and design tokens.
