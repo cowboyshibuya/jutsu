@@ -37,6 +37,7 @@ const agents = document.querySelectorAll("[data-agent]");
 agents.forEach(
   (button) =>
     (button.onclick = () => {
+      $(".installer").classList.add("changed");
       for (const item of agents) {
         item.setAttribute("aria-pressed", String(item === button));
         document.getElementById(item.dataset.agent).hidden = item !== button;
@@ -149,4 +150,14 @@ if ($("#side")) {
   }
   addEventListener("scroll", track, { passive: true });
   track();
+}
+
+const choices = document.querySelectorAll("[data-skill]");
+for (const choice of choices) {
+  choice.onclick = () => {
+    $(".timeline").classList.add("changed");
+    for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+    for (const item of document.querySelectorAll("[data-example]"))
+      item.hidden = item.dataset.example !== choice.dataset.skill;
+  };
 }

@@ -103,24 +103,18 @@ function asset(name, extension) {
 }
 const stylesheet = asset("style", "css");
 const script = asset("app", "js");
-const guide = src("docs/field-guide.html");
-const star = guide.match(/<g id="mark">(.+?)<\/g>/)[1];
-const logo = '<svg aria-hidden="true" viewBox="-130 -130 260 260" fill="currentColor">' + star + "</svg>";
+const brand = (name) =>
+  src("docs/brand/whorl/" + name + "-ink.svg")
+    .trim()
+    .replace("#0c0c0c", "currentColor");
+const logo = brand("logo");
 put(
   "favicon.svg",
-  logo.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("currentColor", "#812c4c"),
+  brand("mark").replace(
+    "<path",
+    "<style>svg{color:#0c0c0c}@media(prefers-color-scheme:dark){svg{color:white}}</style><path",
+  ),
 );
-const layers = ["", "setup", "foundations", "skills"];
-let art = guide
-  .match(/<svg id="art"[\s\S]*?<\/svg>/)[0]
-  .replace('role="img"', 'role="group"')
-  .replace(/<g transform="translate\(331 (\d+)\)"><use href="#sheet"\/>.*?<\/text><\/g>/g, (layer, y) => {
-    const id = layers[(554 - Number(y)) / 130];
-    return '<a href="' + link(id) + '" aria-label="' + (id || "Documentation") + '">' + layer + "</a>";
-  })
-  .replace("14 skills", count + " skills")
-  .replace("4 groups", groups.length + " groups");
-if (!art.includes('href="/docs/skills/"')) throw Error("Check cover layers");
 const icon = (paths) =>
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   paths +
@@ -167,7 +161,7 @@ function snippet(_, lang = "plain", code) {
 const enhance = (html) =>
   html.replace(/<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g, snippet);
 const installer = `<div class="installer">
-<div class="install-head"><div class="switch" role="group" aria-label="Install interface skills"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button></div><a href="/docs/install/">Interface skills</a></div>
+<div class="install-head"><div class="switch" role="group" aria-label="Install interface skills"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button></div><a href="/docs/install/">Install guide ↗</a></div>
 ${Object.entries(install)
   .map(
     ([id, code]) =>
@@ -184,7 +178,33 @@ const featured = ["sidebar", "interface-motion", "custom-icons", "product-video"
       `<details><summary>${tasks[id]}<small>${title(id)}</small>${plus}</summary><div>${enhance(marked(prompt(id, examples[id])))}<a href="${link(id)}">Open skill guide ${arrow}</a></div></details>`,
   )
   .join("");
-const head = `<header><div class="wrap"><a class="brand" href="/">${logo}Jutsu</a><nav><a href="/docs/">Docs</a><a href="/docs/skills/">Skills</a><a href="/Jutsu.pdf">Field guide ↗</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a aria-label="GitHub" href="${repo}">${github}</a></div></header>`;
+const choices = [
+  ["interface-motion", '<path d="M4 17C12 17 10 7 20 7M4 12h3M4 7h6"/>'],
+  ["sidebar", '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16"/>'],
+  ["custom-icons", '<circle cx="7" cy="7" r="4"/><path d="M17 3l4 8h-8zM3 14h8v7H3zM17 14v7m-3.5-3.5h7"/>'],
+  ["adaptive-density", '<path d="M4 4v16M20 4v16M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>'],
+  [
+    "sortable-tables",
+    '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18M10 10v10"/>',
+  ],
+  ["shell-interactions", '<path d="M4 3l15 7-6 2 5 6-3 2-5-6-3 6z"/>'],
+  ["explicit-titles", '<path d="M5 8V5h14v3M12 5v14m-4 0h8"/>'],
+];
+const words = (value) =>
+  value
+    .split(" ")
+    .map((word, i) => `<span style="--i:${i}">${word}</span>`)
+    .join(" ");
+const step = (i, glyph, body) =>
+  `<li style="--i:${i}">${i === 0 ? '<i class="start" aria-hidden="true"></i>' : ""}<i aria-hidden="true"></i><b>${glyph}</b><div>${body}</div></li>`;
+const workspace = `<section class="workspace" aria-label="Try an interface skill">
+<div class="choices"><h2>Interface skills</h2><div>${choices.map(([id, path], i) => `<button data-skill="${id}" aria-pressed="${i === 0}">${icon(path)}${title(id)}</button>`).join("")}</div></div>
+<ol class="timeline" aria-label="Skill setup">
+${step(0, terminal, "<h3>Install the interface plugin</h3>" + installer)}
+${step(1, bubble, "<h3>Give your agent a task</h3>" + choices.map(([id], i) => `<div data-example="${id}" ${i ? "hidden" : ""}>${enhance(marked(prompt(id, examples[id])))}</div>`).join(""))}
+${step(2, check, choices.map(([id], i) => `<a data-example="${id}" ${i ? "hidden" : ""} href="${link(id)}">Review the ${title(id).toLowerCase()} guide ${arrow}</a>`).join(""))}
+</ol></section>`;
+const head = `<header><div class="wrap"><a class="brand" href="/">${logo}</a><nav><a href="/docs/">Docs</a><a href="/docs/skills/">Skills</a><a href="/docs/use-cases/">Use cases</a><a href="/Jutsu.pdf">Field guide ↗</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a class="repo" aria-label="GitHub" href="${repo}">${github}<span>GitHub</span></a></div></header>`;
 function render(path, name, summary, body) {
   const canonical = url + path;
   const data = {
@@ -196,14 +216,28 @@ function render(path, name, summary, body) {
   };
   put(
     path + "index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'light'}catch{}</script><script defer src="${script}"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>${
+      path === "/"
+        ? `<script>
+if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  try {
+    if (!sessionStorage.jutsuIntro) {
+      sessionStorage.jutsuIntro = "1";
+      document.documentElement.classList.add("intro");
+    }
+  } catch {}
+}
+</script>`
+        : ""
+    }<script defer src="${script}"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
   );
 }
 render(
   "/",
   "A portable toolbox for coding agents",
   description,
-  `<main class="wrap"><section class="hero"><div><h1>Jutsu</h1><p>${description}</p>${installer}<div class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/use-cases/">Use cases ${arrow}</a></div></div>${art}</section>
+  `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p>Give Codex and Claude Code reusable skills for building interfaces, setting up projects and making product videos.</p><div class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
+${workspace}
 <section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="https://cowboyshibuya.dev">Cowboy Shibuya ↗</a><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
 );
 const index = pages.map(({ id, name, group, md }) => ({
@@ -277,7 +311,7 @@ for (const [i, p] of pages.entries()) {
     link(p.id),
     p.name,
     summary,
-    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article><h1>${p.name}</h1>${p.lead ? "<p>" + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source ↗</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
+    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article><h1>${words(p.name)}</h1>${p.lead ? "<p>" + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source ↗</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
   );
 }
 put("llms.txt", short);

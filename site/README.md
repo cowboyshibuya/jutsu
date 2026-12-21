@@ -1,6 +1,6 @@
 # Jutsu website
 
-Static site for https://jutsu.cowboyshibuya.dev. Build from the full repository. The build reads the marketplace, registered skills, foundation guides, machine setup, and the original SVG and PDF in docs/.
+Static site for https://jutsu.cowboyshibuya.dev. Build from the full repository. The build reads the marketplace, registered skills, foundation guides, machine setup, and the [Whorl brand kit](../docs/brand/whorl/README.md) and the original PDF in docs/.
 
 ## Local preview
 
