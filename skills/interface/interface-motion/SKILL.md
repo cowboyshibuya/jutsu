@@ -1,6 +1,6 @@
 ---
 name: interface-motion
-description: Implement or review Alabasta-style interface animations, including page entrances, staggered empty states, origin-aware dropdowns, context menus, nested menus, popovers, text swaps and Settings transitions. Use when a layer jumps, grows from the wrong corner, disappears abruptly or replays on edits. Skip video production and static layout work.
+description: Implement or review Alabasta-style interface animations, including Jutsu first-visit hero and timeline sequences, page entrances, staggered empty states, origin-aware dropdowns, context menus, nested menus, popovers, text swaps and Settings transitions. Use when a layer jumps, grows from the wrong corner, disappears abruptly or replays on edits. Skip video production and static layout work.
 ---
 
 # Interface motion
@@ -8,6 +8,28 @@ description: Implement or review Alabasta-style interface animations, including 
 Inspect the product’s motion tokens, router outlet, overlay primitives and reduced-motion policy. Reuse those owners and keep the product’s typography, colors and shape. [Watch the reference](assets/preview.mp4) at real time and quarter speed. The dot marks the right-click.
 
 For a standalone implementation take [motion.css](assets/motion.css). It uses standard CSS. Import it once where it reaches portals. For a Jutsu design system, use its existing page-in, settle and pop utilities instead. Keep a single set of tokens in the host. The reference curve is `cubic-bezier(0.23, 1, 0.32, 1)`.
+
+## First-visit hero and timeline
+
+[Run the Jutsu example](assets/sequence.html) and use Replay sequence to inspect the timing. Copy [sequence.css](assets/sequence.css) and [sequence.js](assets/sequence.js) beside the example or into your project. These are the files the Jutsu site uses. They need no animation library.
+
+Load the CSS and the classic script in the landing page head before paint. Give the script a project-specific `data-key`. It enables `.jutsu-sequence` once per tab session and skips hash links, reduced motion and unavailable storage. On a client router, scope that class to the first landing mount and remove it on exit. For shorter documentation arrivals, place the class on the article and use just the word and description parts. Keep the shell stationary.
+
+Mark elements with `data-arrive`. Each entrance moves from 10 px blur, zero opacity and 20% downward offset to sharp, fully visible text at rest. Leave spaces between word spans and keep actions together.
+
+| Part | Start | Duration |
+| --- | --- | --- |
+| `word` | 48 ms × zero-based `--order` | 500 ms |
+| `description` | 220 ms | 550 ms |
+| `actions` | 340 ms | 500 ms |
+| `panel` | 380 ms | 550 ms |
+| `line` into the first marker | 620 ms | 280 ms linear |
+| `marker` and outgoing `line` | 900 ms + 280 ms × row index | 320 ms and 280 ms |
+| `content` | 80 ms after marker starts | 500 ms |
+
+Set `--order` on each row starting at zero. Give the initial line its own `--order: -1`. The outgoing line fills the row height so wrapping keeps markers connected. Omit it on the last row. Override `--sequence-step` on the sequence container to retime the connectors and downstream reveals together. Use a single 220 ms `jutsu-arrive` on newly opened controls or 280 ms on replaced examples within a no-preference media query.
+
+Check a fresh visit, a return visit, wrapped mobile text, keyboard navigation and reduced motion. Do not replay the full sequence when a filter, tab or copied state changes.
 
 ## Pages
 

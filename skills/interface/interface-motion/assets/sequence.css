@@ -1,0 +1,69 @@
+/* Put .jutsu-sequence on an ancestor before paint. All content is visible at rest. */
+.jutsu-sequence {
+  --sequence-ease: var(--ease-interaction, cubic-bezier(0.23, 1, 0.32, 1));
+  --sequence-step: 280ms;
+}
+[data-arrive="word"] {
+  display: inline-block;
+}
+[data-arrive="line"] {
+  overflow: hidden;
+}
+[data-arrive="line"]::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jutsu-sequence [data-arrive] {
+    animation: jutsu-arrive 500ms var(--sequence-ease) backwards;
+  }
+  .jutsu-sequence [data-arrive="word"] {
+    animation-delay: calc(var(--order, 0) * 48ms);
+  }
+  .jutsu-sequence [data-arrive="description"] {
+    animation-duration: 550ms;
+    animation-delay: 220ms;
+  }
+  .jutsu-sequence [data-arrive="actions"] {
+    animation-delay: 340ms;
+  }
+  .jutsu-sequence [data-arrive="panel"] {
+    animation-duration: 550ms;
+    animation-delay: 380ms;
+  }
+  /* Each row owns the connector leading to the next marker. */
+  .jutsu-sequence [data-arrive="line"] {
+    animation: none;
+  }
+  .jutsu-sequence [data-arrive="line"]::before {
+    animation: jutsu-draw var(--sequence-step) linear
+      calc(620ms + (var(--order, 0) + 1) * var(--sequence-step)) backwards;
+  }
+  .jutsu-sequence [data-arrive="marker"] {
+    animation-duration: 320ms;
+    animation-delay: calc(620ms + (var(--order, 0) + 1) * var(--sequence-step));
+  }
+  .jutsu-sequence [data-arrive="content"] {
+    animation-delay: calc(700ms + (var(--order, 0) + 1) * var(--sequence-step));
+  }
+  @keyframes jutsu-draw {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes jutsu-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(20%);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+}

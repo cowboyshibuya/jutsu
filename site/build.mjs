@@ -94,14 +94,16 @@ for (const [source, target] of [
 ])
   put(target, read(source));
 // HTML revalidates immediately, but the CDN caches scripts and styles for hours.
-function asset(name, extension) {
-  const data = read(name + "." + extension);
+function asset(name, extension, data = read(name + "." + extension)) {
   const hash = createHash("sha256").update(data).digest("hex").slice(0, 16);
   const path = `/assets/${name}.${hash}.${extension}`;
   put(path, data);
   return path;
 }
-const stylesheet = asset("style", "css");
+const motionAssets = "skills/interface/interface-motion/assets/";
+const sequence = src(motionAssets + "sequence.js");
+const sequenceCSS = src(motionAssets + "sequence.css");
+const stylesheet = asset("style", "css", sequenceCSS + "\n" + read("style.css", "utf8"));
 const script = asset("app", "js");
 const brand = (name) =>
   src("docs/brand/whorl/" + name + "-ink.svg")
@@ -198,11 +200,11 @@ const choices = [
 const words = (value) =>
   value
     .split(" ")
-    .map((word, i) => `<span style="--i:${i}">${word}</span>`)
+    .map((word, i) => `<span data-arrive="word" style="--order:${i}">${word}</span>`)
     .join(" ");
 const step = (i, glyph, body) =>
-  `<li style="--i:${i}">${i === 0 ? '<i class="start" aria-hidden="true"></i>' : ""}<i aria-hidden="true"></i><b>${glyph}</b><div>${body}</div></li>`;
-const workspace = `<section class="workspace" aria-label="Try an interface skill">
+  `<li style="--order:${i}">${i === 0 ? '<i data-arrive="line" class="start" aria-hidden="true"></i>' : ""}<i data-arrive="line" aria-hidden="true"></i><b data-arrive="marker">${glyph}</b><div data-arrive="content">${body}</div></li>`;
+const workspace = `<section data-arrive="panel" class="workspace" aria-label="Try an interface skill">
 <div class="choices"><h2>Interface skills</h2><div>${choices.map(([id, path], i) => `<button data-skill="${id}" aria-pressed="${i === 0}">${icon(path)}${title(id)}</button>`).join("")}</div></div>
 <ol class="timeline" aria-label="Skill setup">
 ${step(0, terminal, "<h3>Install the interface plugin</h3>" + installer)}
@@ -222,18 +224,7 @@ function render(path, name, summary, body) {
   put(
     path + "index.html",
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>${
-      path === "/"
-        ? `<script>
-if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  try {
-    if (!sessionStorage.jutsuIntro) {
-      sessionStorage.jutsuIntro = "1";
-      document.documentElement.classList.add("intro");
-    }
-  } catch {}
-}
-</script>`
-        : ""
+      path === "/" ? `<script>${sequence}</script>` : ""
     }<script defer src="${script}"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
   );
 }
@@ -241,7 +232,7 @@ render(
   "/",
   "A portable toolbox for coding agents",
   description,
-  `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p>Give Codex and Claude Code reusable skills for building interfaces, setting up projects and making product videos.</p><div class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
+  `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p data-arrive="description">Give Codex and Claude Code reusable skills for building interfaces, setting up projects and making product videos.</p><div data-arrive="actions" class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
 ${workspace}
 <section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
 );
@@ -267,7 +258,10 @@ for (const [i, p] of pages.entries()) {
       const path = join(dirname(p.path), href);
       const local = pages.find((page) => page.path === path);
       if (local) return 'href="' + link(local.id) + '"';
-      if (/\.(png|mp4)$/.test(path)) {
+      if (
+        /\.(png|mp4)$/.test(path) ||
+        ["html", "css", "js"].some((ext) => path === motionAssets + "sequence." + ext)
+      ) {
         put(path, read("../" + path));
         return 'href="/' + path + '"';
       }
@@ -306,9 +300,7 @@ for (const [i, p] of pages.entries()) {
     )
     .join("");
   const turn = (q, prev) =>
-    q
-      ? `<a href="${link(q.id)}">${prev ? previous : ""}${q.name}${prev ? "" : next}</a>`
-      : "<span></span>";
+    q ? `<a href="${link(q.id)}">${prev ? previous : ""}${q.name}${prev ? "" : next}</a>` : "<span></span>";
   const summary = p.lead || examples[p.id];
   short += "- [" + p.name + "](" + url + link(p.id) + ") — " + summary + "\n";
   full += "\n## " + p.name + "\n" + url + link(p.id) + "\n\n" + p.lead + "\n" + p.md + "\n";
@@ -316,7 +308,7 @@ for (const [i, p] of pages.entries()) {
     link(p.id),
     p.name,
     summary,
-    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article><h1>${words(p.name)}</h1>${p.lead ? "<p>" + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source${outbound}</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
+    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article class="jutsu-sequence"><h1>${words(p.name)}</h1>${p.lead ? '<p data-arrive="description">' + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source${outbound}</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
   );
 }
 put("llms.txt", short);

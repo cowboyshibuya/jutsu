@@ -25,7 +25,7 @@
       "name": "interface",
       "source": "./",
       "strict": false,
-      "version": "0.6.0",
+      "version": "0.7.0",
       "description": "Custom icons, page entrances, anchored menus, content transitions, sidebar behavior, responsive layouts, titles and sortable tables.",
       "skills": [
         "./skills/interface/explicit-titles",

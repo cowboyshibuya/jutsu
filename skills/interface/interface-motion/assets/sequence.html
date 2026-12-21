@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jutsu · First visit sequence</title>
+    <link rel="stylesheet" href="sequence.css" />
+    <script src="sequence.js" data-key="jutsuDemo"></script>
+    <style>
+      body {
+        background: #0c0c0c;
+        color: #ededed;
+        font: 16px/1.5 system-ui;
+        margin: 0 auto;
+        max-width: 32rem;
+        padding: 10vh 6vw;
+      }
+      h1 {
+        font-size: clamp(38px, 7vw, 54px);
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+        font-weight: 500;
+        margin: 0;
+      }
+      p {
+        color: #b0b0b0;
+      }
+      button {
+        font: 500 14px system-ui;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      ol {
+        list-style: none;
+        margin: 48px 0;
+        padding: 28px;
+        border: 1px solid #252525;
+        border-radius: 16px;
+      }
+      li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 16px;
+      }
+      li:not(:last-child) {
+        padding-bottom: 36px;
+      }
+      i {
+        position: absolute;
+        inset: 0 auto 0 11px;
+        width: 1px;
+        color: #525252;
+      }
+      i.start {
+        top: -28px;
+        bottom: 100%;
+        --order: -1;
+      }
+      b {
+        position: relative;
+        text-align: center;
+        font: 13px/24px system-ui;
+        height: 24px;
+        background: #1d1d1d;
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px #0c0c0c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <span data-arrive="word">Motion</span> <span data-arrive="word" style="--order: 1">in</span>
+      <span data-arrive="word" style="--order: 2">sequence</span>
+    </h1>
+    <p data-arrive="description">Follow the line as each step comes into focus.</p>
+    <div data-arrive="actions"><button type="button">Replay sequence</button></div>
+    <ol data-arrive="panel">
+      <li style="--order: 0">
+        <i aria-hidden="true" data-arrive="line" class="start"></i>
+        <i aria-hidden="true" data-arrive="line"></i>
+        <b data-arrive="marker">1</b>
+        <div data-arrive="content">Draw the first line.</div>
+      </li>
+      <li style="--order: 1">
+        <i aria-hidden="true" data-arrive="line"></i>
+        <b data-arrive="marker">2</b>
+        <div data-arrive="content">Reveal the marker as the next line starts.</div>
+      </li>
+      <li style="--order: 2">
+        <b data-arrive="marker">3</b>
+        <div data-arrive="content">Bring the text into focus 80 ms later.</div>
+      </li>
+    </ol>
+    <script>
+      // Demo only. Replay explicitly without clearing session storage.
+      document.querySelector("button").onclick = () => {
+        const root = document.documentElement;
+        root.classList.remove("jutsu-sequence");
+        void root.offsetWidth;
+        root.classList.add("jutsu-sequence");
+      };
+    </script>
+  </body>
+</html>
