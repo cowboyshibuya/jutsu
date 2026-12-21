@@ -137,7 +137,12 @@ const bubble = icon(
 );
 const brackets = icon('<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>');
 const plus = icon('<path d="M5 12h14M12 5v14"/>');
-const arrow = icon('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+const linkIcon = (kind, path) =>
+  `<svg class="link-icon ${kind}" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const arrow = linkIcon("forward", "M2.5 8h11m-4.5-4.5L13.5 8 9 12.5");
+const outbound = linkIcon("outbound", "M3.5 12.5l9-9m-8 0h8v8");
+const next = linkIcon("next", "M6 3.5 10.5 8 6 12.5");
+const previous = linkIcon("previous", "M10 3.5 5.5 8l4.5 4.5");
 const copyButton = `<button class="copy" aria-live="polite"><span>${copyIcon}Copy</span><span hidden>${check}Copied</span></button>`;
 function snippet(_, lang = "plain", code) {
   const command = code.startsWith("/plugin ");
@@ -161,7 +166,7 @@ function snippet(_, lang = "plain", code) {
 const enhance = (html) =>
   html.replace(/<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g, snippet);
 const installer = `<div class="installer">
-<div class="install-head"><div class="switch" role="group" aria-label="Install interface skills"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button></div><a href="/docs/install/">Install guide ↗</a></div>
+<div class="install-head"><div class="switch" role="group" aria-label="Install interface skills"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button></div><a href="/docs/install/">Install guide${arrow}</a></div>
 ${Object.entries(install)
   .map(
     ([id, code]) =>
@@ -204,7 +209,7 @@ ${step(0, terminal, "<h3>Install the interface plugin</h3>" + installer)}
 ${step(1, bubble, "<h3>Give your agent a task</h3>" + choices.map(([id], i) => `<div data-example="${id}" ${i ? "hidden" : ""}>${enhance(marked(prompt(id, examples[id])))}</div>`).join(""))}
 ${step(2, check, choices.map(([id], i) => `<a data-example="${id}" ${i ? "hidden" : ""} href="${link(id)}">Review the ${title(id).toLowerCase()} guide ${arrow}</a>`).join(""))}
 </ol></section>`;
-const head = `<header><div class="wrap"><a class="brand" href="/">${logo}</a><nav><a href="/docs/">Docs</a><a href="/docs/skills/">Skills</a><a href="/docs/use-cases/">Use cases</a><a href="/Jutsu.pdf">Field guide ↗</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a class="repo" aria-label="GitHub" href="${repo}">${github}<span>GitHub</span></a></div></header>`;
+const head = `<header><div class="wrap"><a class="brand" href="/">${logo}</a><nav><a href="/docs/">Docs</a><a href="/docs/skills/">Skills</a><a href="/docs/use-cases/">Use cases</a><a href="/Jutsu.pdf">Field guide${outbound}</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a class="repo" aria-label="GitHub" href="${repo}">${github}<span>GitHub</span></a></div></header>`;
 function render(path, name, summary, body) {
   const canonical = url + path;
   const data = {
@@ -238,7 +243,7 @@ render(
   description,
   `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p>Give Codex and Claude Code reusable skills for building interfaces, setting up projects and making product videos.</p><div class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
 ${workspace}
-<section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="https://cowboyshibuya.dev">Cowboy Shibuya ↗</a><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
+<section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
 );
 const index = pages.map(({ id, name, group, md }) => ({
   href: link(id),
@@ -254,7 +259,7 @@ for (const [i, p] of pages.entries()) {
   const html = enhance(marked(p.md))
     .replace(/<li><a href="([^"]+)">([^<]+)<\/a> — ([^<]+)<\/li>/g, (all, href, label, task) =>
       p.id === "skills"
-        ? `<li class="entry"><a href="${href}"><strong>${label}</strong> <span>${task}</span>${arrow}</a></li>`
+        ? `<li class="entry"><a href="${href}"><strong>${label}</strong> <span>${task}</span>${next}</a></li>`
         : all,
     )
     .replace(/href="([^"#]+)"/g, (all, href) => {
@@ -302,7 +307,7 @@ for (const [i, p] of pages.entries()) {
     .join("");
   const turn = (q, prev) =>
     q
-      ? '<a href="' + link(q.id) + '">' + (prev ? "← " : "") + q.name + (prev ? "" : " →") + "</a>"
+      ? `<a href="${link(q.id)}">${prev ? previous : ""}${q.name}${prev ? "" : next}</a>`
       : "<span></span>";
   const summary = p.lead || examples[p.id];
   short += "- [" + p.name + "](" + url + link(p.id) + ") — " + summary + "\n";
@@ -311,7 +316,7 @@ for (const [i, p] of pages.entries()) {
     link(p.id),
     p.name,
     summary,
-    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article><h1>${words(p.name)}</h1>${p.lead ? "<p>" + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source ↗</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
+    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article><h1>${words(p.name)}</h1>${p.lead ? "<p>" + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source${outbound}</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
   );
 }
 put("llms.txt", short);
@@ -325,7 +330,7 @@ put(
 put("robots.txt", "User-agent: *\nAllow: /\nSitemap: " + url + "/sitemap.xml\n");
 put(
   "404.html",
-  `<!doctype html><title>Page missing · Jutsu</title><link rel="stylesheet" href="${stylesheet}"><main class="wrap"><h1>Page missing</h1><a href="/docs/">Return to documentation →</a></main>`,
+  `<!doctype html><title>Page missing · Jutsu</title><link rel="stylesheet" href="${stylesheet}"><main class="wrap"><h1>Page missing</h1><a href="/docs/">Return to documentation${arrow}</a></main>`,
 );
 
 // Validate the static output, including links generated from Markdown.

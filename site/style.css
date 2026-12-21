@@ -205,16 +205,39 @@ footer a:hover,
   gap: 6px;
   width: fit-content;
 }
-.actions svg,
-.examples a svg,
-.entry svg {
-  width: 15px;
-  transition: transform 0.18s var(--ease);
+.turn a,
+.tools a,
+main.wrap > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
-.actions a:hover svg,
-.examples a:hover svg,
-.entry a:hover svg {
-  transform: translateX(2px);
+a:has(> .outbound) {
+  gap: 4px;
+}
+.link-icon {
+  flex: none;
+  opacity: .8;
+  --shift: 2px;
+}
+.link-icon.outbound {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.65;
+  --shift: 1px;
+  --lift: -1px;
+}
+.link-icon.previous {
+  --shift: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-icon {
+    transition: transform 180ms var(--ease), opacity 180ms;
+  }
+  a:is(:hover, :focus-visible) > .link-icon {
+    opacity: 1;
+    transform: translate(var(--shift), var(--lift, 0));
+  }
 }
 .examples {
   margin: 0 0 56px;
@@ -402,13 +425,11 @@ details .snippet {
   margin-inline: auto;
 }
 footer {
+  justify-content: flex-end;
   color: var(--quiet);
   font-size: 13px;
   padding: 24px 0 31px;
   gap: 24px;
-}
-footer a:first-child {
-  margin-right: auto;
 }
 .frame {
   display: grid;
@@ -802,6 +823,10 @@ th {
 .turn {
   border-top: 1px solid var(--line);
   padding-top: 24px;
+}
+.turn a {
+  font-size: 14px;
+  font-weight: 500;
 }
 .turn a:last-child {
   text-align: right;
