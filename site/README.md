@@ -14,8 +14,10 @@ npm run dev
 
 Restart the preview after editing source files. For content changes, edit content.mjs for the overview and prompts, or edit the corresponding source document. Register new skills in the marketplace and give each one a task in examples.
 
-## Static hosting
+## Production
 
-Use the repository root as the build directory, branch main, build command `npm ci --prefix site && npm run build --prefix site`, and output directory `site/dist`. Publish only that directory. Enable clean directory indexes, serve 404.html for missing paths, and leave SPA fallback off. Connect the custom hostname in your hosting provider. DNS and certificates are separate from the build.
+The Vercel project `jutsu` watches `cowboyshibuya/jutsu` on GitHub. Each push to `main` triggers a build from the repository root, including changes outside `site/`. Keep the project root at the repository root and the ignored build step disabled. [vercel.json](../vercel.json) defines the build. Only `site/dist` is published.
 
-Rebuild after changes anywhere in the repository. The PDF is a fixed edition. Update docs/Jutsu.pdf and docs/field-guide.html together when preparing a new edition.
+Successful production builds serve https://jutsu.cowboyshibuya.dev. Check the commit SHA in Vercel Deployments if a change is missing. A failed build leaves the last successful deployment live. The GitHub Actions documentation job checks the build independently.
+
+The HTML documentation rebuilds from source. The PDF is a fixed edition. Update docs/Jutsu.pdf and docs/field-guide.html together when preparing a new edition.
