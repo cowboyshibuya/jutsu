@@ -33,3 +33,7 @@ Never, without the user's explicit word:
 Each rule: what the agent did, what was wanted, and why. Add one when the same correction happens twice.
 
 - <rule>. <why>.
+
+## Jutsu reuse
+
+Read local decisions first. Use custom-icons for entity marks, interface-motion for animations, sidebar for navigation and shell-interactions for overlay focus. Preserve product overrides and rerun project checks.

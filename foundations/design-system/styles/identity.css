@@ -1,0 +1,24 @@
+/* Replace these starting values with the product's typography, geometry and palette. */
+:root {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --size-label: 14px;
+  --size-body: 16px;
+  --size-control: 36px;
+  --shape-control: 4px;
+  --shape-control-lg: 5px;
+  --shape-input: 5px;
+  --shape-card: 8px;
+  --shape-menu: 8px;
+  --accent-400: #78ccac;
+  --accent-500: #146451;
+  --accent-600: #0c503f;
+  --field-focus-ring: light-dark(rgb(20 100 81 / 0.18), rgb(121 218 190 / 0.25));
+  --action-accent: #146451;
+  --action-accent-hover: #0c503f;
+  --focus-ring: light-dark(#116451, #79dabe);
+  --action-accent-soft: light-dark(#e2f4ef, #17392f);
+  --selection-fill: light-dark(#caeee5, #215a4b);
+  --bg-app: light-dark(#f3f4f1, #131615);
+  --bg-surface: light-dark(#fff, #1d201f);
+}

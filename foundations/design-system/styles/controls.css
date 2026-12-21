@@ -1,0 +1,157 @@
+@layer base {
+  html {
+    font-family: var(--family-ui);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: var(--features-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Every place you type shows the caret in the brand blue: fields, search lines, the editor. */
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--color-brand);
+  }
+  /* Keep rem geometry on the browser scale. Body copy uses the product type scale. */
+  body {
+    min-height: 100dvh;
+    font-size: var(--size-body);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-ui);
+    color: var(--text-reading);
+    text-wrap: pretty;
+  }
+  h1, h2, h3 {
+    color: var(--text-heading);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+  h1 { letter-spacing: var(--tracking-display); }
+  small, time, footer { color: var(--text-disabled); }
+  a { color: var(--text-link); }
+  a:hover, a:focus-visible { color: var(--text-primary); }
+  :where(a, button, [role="button"], [role="tab"], [role="menuitem"]) {
+    transition: color var(--motion-hover), background-color var(--motion-hover),
+      border-color var(--motion-hover), box-shadow var(--motion-hover);
+  }
+  .lucide { stroke-width: 1.5; vertical-align: middle; }
+  * { border-color: var(--border-default); }
+  button { -webkit-tap-highlight-color: transparent; }
+  button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+  ::selection { background: var(--selection-fill); color: var(--selection-ink); }
+  /* Product surfaces use the platform arrow, not a link hand. */
+  :where(button, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [role="switch"], label) { cursor: default; }
+  /* Controls without their own focus treatment still get the shared keyboard ring. */
+  a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+}
+
+/* the product's presence (its avatar): the brand gradient. Not for actions. */
+@utility bg-brand-gradient {
+  background-image: var(--action-gradient);
+}
+
+/* The one text-field treatment: a hairline and a thin ring on focus. */
+@utility field {
+  /* Interfere's input: a white face on the resting shadow (a half-pixel edge and a soft drop),
+     ringed in the brand focus colour while focused; invalid washes it in danger. */
+  background-color: var(--field-fill);
+  box-shadow: var(--elevation-card);
+  outline: none;
+  transition: box-shadow var(--motion-hover), background-color var(--motion-hover);
+  &:focus-within, &[data-popup-open] { box-shadow: 0 0 0 1px var(--field-focus-border), 0 0 0 3px var(--field-focus-ring); }
+  &[aria-invalid="true"] { background-color: var(--danger-soft); color: var(--danger-text); box-shadow: inset 0 0 0 0.5px var(--danger-line); }
+  &:disabled, &[data-disabled] { background-color: var(--bg-subtle); color: var(--text-inert); box-shadow: none; }
+}
+
+/* Popup anchors stay in place while the positioner measures them. */
+@utility press {
+  transition: transform var(--motion-hover), background-color var(--motion-hover), color var(--motion-hover),
+    border-color var(--motion-hover), box-shadow var(--motion-hover);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [data-disabled], [aria-disabled="true"], [aria-haspopup]) { transform: scale(0.98); }
+  }
+}
+
+/* The one enter and exit of every floating layer, driven by Base UI's data-starting-style /
+   data-ending-style, or by @starting-style for layers that simply mount (the mention menu).
+   It grows from its anchor and slides in from the anchor's side; reduced motion keeps the fade. */
+@utility pop {
+  --pop-x: 0px;
+  --pop-y: 0px;
+  transform-origin: var(--transform-origin, center);
+  transition-property: opacity, scale, translate;
+  transition-duration: var(--motion-pop-in);
+  transition-timing-function: var(--ease-interaction);
+  &[data-side="top"] { --pop-y: var(--pop-shift); }
+  &[data-side="bottom"] { --pop-y: calc(var(--pop-shift) * -1); }
+  &[data-side="left"], &[data-side="inline-start"]:dir(ltr), &[data-side="inline-end"]:dir(rtl) { --pop-x: var(--pop-shift); }
+  &[data-side="right"], &[data-side="inline-end"]:dir(ltr), &[data-side="inline-start"]:dir(rtl) { --pop-x: calc(var(--pop-shift) * -1); }
+  &[data-starting-style], &[data-ending-style] { opacity: 0; scale: var(--pop-scale); translate: var(--pop-x) var(--pop-y); }
+  &[data-ending-style] { transition-duration: var(--motion-pop-out); }
+  @starting-style { opacity: 0; scale: var(--pop-scale); translate: var(--pop-x) var(--pop-y); }
+  @media (prefers-reduced-motion: reduce) { --pop-scale: 1; --pop-shift: 0px; }
+}
+
+/* An empty state's backdrop: a field of dots fading out from the middle (Interfere's upgrade card). */
+@utility dot-halo {
+  background-image: radial-gradient(var(--halo-dot) 0.9px, transparent 1.2px);
+  background-size: 7px 7px;
+  background-position: center;
+  mask-image: radial-gradient(closest-side, black 15%, transparent 100%);
+}
+
+/* A hairline in the warm-to-cool halo gradient around an empty state's mark, on the page's face. */
+@utility halo-ring {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box, var(--halo-ring) border-box;
+}
+
+/* Settles a quiet page's parts in one after another: set --settle-index on each. */
+@utility settle {
+  animation: settle var(--motion-settle) var(--ease-interaction) both;
+  animation-delay: calc(var(--settle-index, 0) * var(--settle-step));
+  @media (prefers-reduced-motion: reduce) { animation-name: settle-fade; animation-delay: 0s; }
+}
+@keyframes settle { from { opacity: 0; translate: 0 6px; filter: blur(3px); } }
+
+/* A page arriving (the shell keys it to the page): the settle, lighter and quicker. */
+@utility page-in {
+  animation: page-in var(--motion-page) var(--ease-interaction) both;
+  @media (prefers-reduced-motion: reduce) { animation-name: settle-fade; }
+}
+@keyframes page-in { from { opacity: 0; translate: 0 var(--page-rise); filter: blur(var(--page-blur)); } }
+@keyframes settle-fade { from { opacity: 0; } }
+
+/* The check and dash draw on the same raised face. */
+.checkbox-mark { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 150ms linear 15ms, opacity 100ms linear; }
+.checkbox-control[data-checked] .checkbox-check, .checkbox-control[data-indeterminate] .checkbox-dash { opacity: 1; stroke-dashoffset: 0; }
+
+@keyframes spinner-move { to { stroke-dashoffset: -100; } }
+@keyframes spinner-dash { 0%, 100% { stroke-dasharray: 15 85; } 50% { stroke-dasharray: 40 60; } }
+
+/* The indicator remains compact. Target dimensions include the surrounding label. */
+:where([role="checkbox"], [role="switch"]) { position: relative; }
+:where([role="checkbox"], [role="switch"])::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+:where(button, input, textarea, select, [role="button"], [tabindex]):not([role^="menuitem"],[role="option"],[role="menu"],[data-inset-focus]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight !important; }
+  button, input, [role="dialog"], [role="menu"] { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press, .checkbox-mark, .field { transition: none; }
+  [role="dialog"] { transition-duration: 0s !important; }
+  [role="dialog"] { scale: 1 !important; transition-property: opacity !important; }
+  .pop { transition-property: opacity; }
+  .animate-spin, svg path[style*="spinner-move"] { animation: none !important; }
+}

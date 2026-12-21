@@ -1,0 +1,75 @@
+/* Standalone CSS for projects without Jutsu's Tailwind utilities.
+   Override the defaults on a parent or the root. Portals usually mount under body. */
+:root {
+  --ease-interaction: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-page: 280ms;
+  --page-rise: 4px;
+  --page-blur: 2px;
+  --motion-settle: 480ms;
+  --settle-step: 70ms;
+  --motion-pop-in: 180ms;
+  --motion-pop-out: 120ms;
+  --pop-scale: 0.96;
+  --pop-shift: 4px;
+}
+
+.page-in {
+  animation: page-in var(--motion-page) var(--ease-interaction) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; translate: 0 var(--page-rise); filter: blur(var(--page-blur)); }
+}
+
+.settle {
+  animation: settle var(--motion-settle) var(--ease-interaction) both;
+  animation-delay: calc(var(--settle-index, 0) * var(--settle-step));
+}
+
+@keyframes settle {
+  from { opacity: 0; translate: 0 6px; filter: blur(3px); }
+}
+
+/* Apply to the popup inside the positioner. The resolved side can change on collision. */
+.pop {
+  --pop-x: 0px;
+  --pop-y: 0px;
+  transform-origin: var(--transform-origin, center);
+  transition-property: opacity, scale, translate;
+  transition-duration: var(--motion-pop-in);
+  transition-timing-function: var(--ease-interaction);
+}
+
+.pop[data-side="top"] { --pop-y: var(--pop-shift); }
+.pop[data-side="bottom"] { --pop-y: calc(-1 * var(--pop-shift)); }
+.pop:is([data-side="left"], [data-side="inline-start"]:dir(ltr), [data-side="inline-end"]:dir(rtl)) {
+  --pop-x: var(--pop-shift);
+}
+.pop:is([data-side="right"], [data-side="inline-end"]:dir(ltr), [data-side="inline-start"]:dir(rtl)) {
+  --pop-x: calc(-1 * var(--pop-shift));
+}
+
+.pop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: var(--pop-scale);
+  translate: var(--pop-x) var(--pop-y);
+}
+
+.pop[data-ending-style] { transition-duration: var(--motion-pop-out); }
+
+@starting-style {
+  .pop {
+    opacity: 0;
+    scale: var(--pop-scale);
+    translate: var(--pop-x) var(--pop-y);
+  }
+}
+
+@keyframes settle-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .settle { animation-name: settle-fade; animation-delay: 0s; }
+  .pop { --pop-scale: 1; --pop-shift: 0px; transition-property: opacity; }
+}

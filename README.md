@@ -1,31 +1,41 @@
 # Jutsu
 
-My setup, foundations, docs and agent skills, in one place: how I work, what I build and what I write.
+[Read the field guide](docs/field-guide.html) · [Download the eight-page PDF](docs/Jutsu.pdf)
 
-- **[Skills](skills/)** are standard agent skills (`skills/<group>/<name>/SKILL.md`), so any agent that reads skills can load them. They are grouped by what they are for, and each group installs as its own plugin.
-- **[Foundations](foundations/)** are the shared building blocks skills install into projects, such as the [UI foundation](foundations/ui/README.md): design tokens (light and dark), a shadcn bridge, a token check that rejects raw values, and base blocks, served as a shadcn registry.
-- **[Setup](setup/README.md)** is the agent configuration for a machine: global instructions, settings, hooks.
-- **[Docs](docs/)** explain jutsu itself: [how to use it and write new skills](docs/workflow.md), and [why skills live in Git](docs/architecture.md).
+My portable toolbox for building products. Start with the problem you want to solve. Take the smallest useful piece and keep the project’s own identity.
+
+| I need to… | Start here |
+| --- | --- |
+| Draw a new icon or keep an entity recognizable | [Custom icons](skills/interface/custom-icons/SKILL.md) · [See the glyphs](skills/interface/custom-icons/assets/preview.png) |
+| Animate a page, dropdown or context menu | [Interface motion](skills/interface/interface-motion/SKILL.md) · [Watch the preview](skills/interface/interface-motion/assets/preview.mp4) |
+| Reuse the Alabasta sidebar | [Sidebar skill](skills/interface/sidebar/SKILL.md) · [Watch the preview](skills/interface/sidebar/assets/preview.mp4) · [React example](skills/interface/sidebar/assets/sidebar.tsx) |
+| Fix a menu or focus interaction | [Interaction rules](skills/interface/shell-interactions/SKILL.md) · [Layouts](foundations/design-system/layouts/) · [Animations](foundations/design-system/interactions/) |
+| Build my own component package | [Design system](foundations/design-system/README.md) · [Examples](foundations/design-system/examples/) |
+| Add tokens, blocks or checks to an existing app | [UI foundation](foundations/ui/README.md) |
+| Make a narrated or music-led video | [Product video](skills/content/product-video/SKILL.md) · [Runnable Remotion examples](foundations/motion/README.md) |
+| Set up a machine or project | [Setup](setup/README.md) · [Project skill](skills/workflow/setup-project/SKILL.md) |
+| Save something that worked or avoid repeating a fix | [Extract](skills/workflow/extract/SKILL.md) · [Learn](skills/workflow/learn/SKILL.md) · [Workflow](docs/workflow.md) |
+
+Keep a habit or decision in a skill, working code in its assets or a foundation, and product-specific choices in the project. Share a style across products only when they belong to the same design family.
 
 ## Skills
 
 | Group | Skill | What it does |
 | --- | --- | --- |
+| content | [`product-video`](skills/content/product-video/SKILL.md) | Remotion production from a brief through word or music cues, reusable shots, audio, measured layouts and local video review. |
 | workflow | [`cowboy-mode`](skills/workflow/cowboy-mode/SKILL.md) | The router. Restates the goal, picks a playbook, reuses before building, fixes patterns rather than instances, commits each verified unit on a work branch, proves the result. Five playbooks: feature-ui, bug-fix, ui-review, session-pickup, shipping. |
+| workflow | [`extract`](skills/workflow/extract/SKILL.md) | Capture a proven implementation as a private example with evidence and provenance. |
+| workflow | [`learn`](skills/workflow/learn/SKILL.md) | Reproduce corrections and identify where a regression or local rule belongs. |
 | workflow | [`setup-project`](skills/workflow/setup-project/SKILL.md) | Sets a project up the jutsu way: installs the UI foundation, writes AGENTS.md and DESIGN.md from templates without overwriting, wires the token check, and asks the product's open decisions. |
+| interface | [`custom-icons`](skills/interface/custom-icons/SKILL.md) | Draw filled SVGs, map entities consistently and check them at real sizes. |
 | interface | [`explicit-titles`](skills/interface/explicit-titles/SKILL.md) | The title states the page's primary fact ("42 shifts this week"); the page name becomes the eyebrow; no description. |
+| interface | [`interface-motion`](skills/interface/interface-motion/SKILL.md) | Page entrances, staggered reveals, origin-aware menus and content swaps. |
+| interface | [`sidebar`](skills/interface/sidebar/SKILL.md) | Alignment, hover, persistent folds, keyboard shortcuts, the mobile drawer and optional reordering. |
+| interface | [`shell-interactions`](skills/interface/shell-interactions/SKILL.md) | Menu placement, focus, keyboard and cross-layer regression checks. |
 | interface | [`adaptive-density`](skills/interface/adaptive-density/SKILL.md) | Less noise as space shrinks, never less power: short labels, metric tiles that drop icons and turn deltas into a coloured arrow, "+ New note" → "+", filters behind one button. |
 | interface | [`sortable-tables`](skills/interface/sortable-tables/SKILL.md) | Every comparable column sorts, with a visible cue; empty values last both ways; paginated tables sort on the server; sort lives in the URL; ••• row actions. |
 | web | [`showcase`](skills/web/showcase/SKILL.md) | Product pages that sell by showing the real product: the app's own components on demo data, one-action demos, a composition per width, plain factual copy. |
 | web | [`agent-ready-site`](skills/web/agent-ready-site/SKILL.md) | A site for people and their assistants: one source of facts, llms.txt, structured data, "Ask AI" on every reading page, and quick starts written as prompts instead of install commands. |
-
-Coming: [`docs`](skills/docs/README.md) (skills that produce documents, such as handbooks) and [`general`](skills/general/README.md) (skills for any kind of work).
-
-### Interface and web: quiet professional software
-
-Software keeps moving toward fewer primary choices: not fewer actions, less noise. Consumer apps learned this long ago; professional tools rarely did, because professionals were assumed to want every control in sight. AI changes that. A chat input with all the power behind it is the new shape. These skills teach coding agents to build that way: the title answers the question, labels say only what context does not, controls fold away as space shrinks, and the product shows itself instead of describing itself.
-
-Every taste skill has the same shape: hard rules, a gate (ordered questions), the rules, a **Never ship** self-check, what code cannot tell you, a preferred fix order, and a review format ending in **Block** or **Approve**.
 
 ## Install
 
@@ -51,13 +61,17 @@ Add the marketplace, then install the groups you want:
 
 From a local checkout, add the marketplace with `/plugin marketplace add /path/to/jutsu`, then `/plugin install workflow@jutsu` and so on.
 
+```text
+/plugin install content --marketplace cowboyshibuya/jutsu
+```
+
 Commands are prefixed with their group: `/workflow:cowboy-mode`.
 
 Upgrading from 0.1, where everything was one `jutsu` plugin: uninstall it (`/plugin uninstall jutsu@jutsu`), update the marketplace, and install the groups. The UI registry moved from `…/foundation/r` to `…/foundations/ui/r`; the old URL keeps a frozen copy for now.
 
 ### Other agents
 
-Copy the skill folders you want from `skills/<group>/` into your agent's skills directory. Each folder is a self-contained skill. `setup-project` also needs `foundations/ui/templates/` three levels up from it, or the registry URL.
+Copy the skill folders you want from `skills/<group>/` into your agent's skills directory. Include their assets and references. Keep the checkout available for any separate foundations or setup templates you need.
 
 ## Use
 

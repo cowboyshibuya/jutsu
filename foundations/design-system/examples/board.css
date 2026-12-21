@@ -1,0 +1,90 @@
+@layer components {
+  .board {
+    container-type: inline-size;
+    .metric {
+      @apply flex flex-col gap-2 px-4 py-3 text-left transition-colors border-line-divider;
+    }
+    .metric:nth-child(even) {
+      @apply border-l;
+    }
+    .metric:nth-child(n + 3) {
+      @apply border-t;
+    }
+    @variant @xl {
+      .metric:nth-child(n + 2) {
+        @apply border-l border-t-0;
+      }
+    }
+    table {
+      @apply w-full table-fixed text-meta text-left;
+    }
+    th {
+      @apply font-medium text-ink-muted bg-subtle;
+    }
+    th:first-child {
+      @apply rounded-l-field;
+    }
+    th:last-child {
+      @apply rounded-r-field;
+    }
+    th button {
+      @apply flex gap-1 items-center h-8 w-full hover:text-ink;
+    }
+    th[aria-sort] {
+      @apply text-ink;
+    }
+    td,
+    th {
+      @apply px-2;
+    }
+    td {
+      @apply border-b border-line-divider h-11;
+    }
+    td:not(:nth-child(2)) {
+      @apply text-ink-secondary;
+    }
+    tbody tr {
+      @apply hover:bg-hover transition-colors cursor-pointer;
+    }
+    tr:has([data-popup-open]),
+    tr[data-popup-open] {
+      @apply bg-selected;
+    }
+
+    .id {
+      @apply w-20 @max-2xl:hidden;
+    }
+    .state {
+      @apply w-32 @max-xl:hidden;
+    }
+    .priority {
+      @apply w-24 @max-5xl:hidden;
+    }
+    .owner {
+      @apply w-36 @max-4xl:hidden;
+    }
+    .due {
+      @apply w-24 @max-md:hidden;
+    }
+    tr > :last-child {
+      @apply w-12;
+    }
+    .compact {
+      @apply hidden @max-xl:flex;
+    }
+    @variant max-md {
+      td,
+      th {
+        @apply px-1;
+      }
+      td {
+        @apply h-13;
+      }
+    }
+    @container (max-width:theme(--container-2xl)) {
+      th:nth-child(2) {
+        @apply rounded-l-field;
+      }
+    }
+  }
+}

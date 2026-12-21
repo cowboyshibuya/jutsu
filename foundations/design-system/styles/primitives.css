@@ -1,0 +1,112 @@
+/*
+ * Primitives: the raw scale. Every value in the product comes from here.
+ *
+ * For agents:
+ * - Take values from this file; never invent one (no 13.5px, no 10px gap, no new hex).
+ * - Components never use these directly. They use the semantic tokens in semantic.css.
+ * - A value marked `@decide` is not settled. Ask the person before using or changing it.
+ *   `node checks/check-tokens.mjs --decisions` lists them.
+ */
+
+:root {
+  /* Color: neutral scale */
+  --gray-0: #ffffff;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+  --gray-950: #09090b;
+
+  /* Color: meaning. Used only through status and action tokens, never as decoration.
+     Decided 2026-12-18: the Interfere system's Radix steps (9 is the solid, 10 its hover,
+     11 the readable text; the dark-theme 11 for text on dark). docs/interfere-analysis.md. */
+  --blue-500: #0090ff;
+  --blue-600: #0d74ce;
+  --green-500: #30a46c;
+  --green-700: #218358;
+  --amber-500: #f76b15;
+  --amber-700: #cc4e00;
+  --red-500: #e54d2e;
+  --red-600: #d13415;
+
+  /* Accent: Interfere's brand blue, Radix blue 9 (decided 2026-12-18, replacing #4b8bff).
+     500 is the solid, 600 the readable blue on light, 400 the readable blue on dark. */
+  --accent-400: #70b8ff;
+  --accent-500: #0090ff;
+  --accent-600: #0d74ce;
+
+  /* Type */
+  /* Typefaces (decided 2026-11-24, as in the beta): Inter for the UI, Geist Mono for IDs and code. */
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  /* Interfere's scale on a 4px unit: 13px is the interface, 15px the reading size. */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --weight-regular: 400;
+  --weight-book: 450;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.01em;
+
+  /* Spacing: a 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  /* Radius grows with the control: 6 for 24–28px controls, 8 for 32px+, 10 menus, 12 panels. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  /* Interfere's recipes: a half-pixel edge, then soft drops. In dark the drops fall away and an
+     inner white half-pixel carries the edge. */
+  --shadow-sm: inset 0 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.07)), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.06), transparent), 0 1px 1px -1px light-dark(rgb(0 0 0 / 0.1), transparent), 0 1px 2px 0 light-dark(rgb(0 0 0 / 0.05), transparent);
+  --shadow-md: 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08)), 0 2px 3px -2px light-dark(rgb(0 0 0 / 0.08), transparent), 0 3px 12px -4px light-dark(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.4)), 0 4px 16px -8px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3));
+  --shadow-lg: inset 0 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.07)), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.06), transparent), 0 8px 40px 0 light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.05)), 0 12px 32px -16px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15));
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  /* Sizes */
+  --size-icon-sm: 14px;
+  --size-icon-md: 16px;
+  --size-control-sm: 32px;
+  --size-control-md: 36px;
+  --size-control-touch: 44px;
+  --width-content: 1200px;
+  --width-reading: 720px;
+
+  /* Layers */
+  --layer-sticky: 10;
+  --layer-dropdown: 20;
+  --layer-overlay: 40;
+  --layer-dialog: 50;
+  --layer-toast: 60;
+}

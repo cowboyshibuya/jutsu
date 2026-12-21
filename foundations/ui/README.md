@@ -47,4 +47,4 @@ Then import the four CSS files after `@import "tailwindcss"`, and add `"check:to
 2. Rebuild the registry: `node scripts/build-registry.mjs` (set `FOUNDATION_URL` to serve it from somewhere other than GitHub).
 3. Commit `r/` with the change; projects pull it when they choose ("update the foundation" with `setup-project`).
 
-A block moves here only after two projects built it the same way.
+Capture working examples privately with provenance. Promote a reusable item after explicit review, a clean install, documented API, cleared assets and passing checks. Mark it proven after two independent product integrations.

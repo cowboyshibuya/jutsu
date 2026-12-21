@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jutsu · The field guide</title>
+<style>
+*{box-sizing:border-box}
+html{--wine:#572339;--ink:#252422;--paper:#fff;color:var(--ink);background:var(--paper);font:16px/1.43 "Courier New",monospace;scroll-padding-top:54px}
+body{margin:0}
+nav{display:flex;justify-content:center;gap:22px;position:sticky;top:0;padding:14px;z-index:5;background:var(--paper);font-size:13px}
+a{color:inherit;text-underline-offset:4px}nav a,.toc a{text-decoration:none}a:hover,nav a.active,button:hover{color:var(--wine);text-decoration:underline}
+button{color:inherit;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+section{width:min(800px,100%);margin:12px auto 40px;min-height:1120px;padding:58px 74px 48px 84px;background:var(--paper);position:relative;display:flex;flex-direction:column}
+header,footer,.small,h3,th{text-transform:uppercase;font-size:13px;letter-spacing:.035em}
+header{text-align:center;font-weight:bold;margin-bottom:64px}header b{font-weight:inherit}
+footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:26px;font-size:12px}
+h1,h2,.title{font:700 46px/.96 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;margin:0 0 22px}
+p{margin:0 0 15px}h3{margin:21px 0 12px}article{display:grid;grid-template-columns:154px 1fr;gap:12px;margin:12px 0}article p{margin:0}article>b{text-transform:uppercase;font-size:15px;font-weight:400}article b span{display:block;color:var(--wine);font-size:12px;margin-bottom:3px}
+.lead{margin:0 0 26px;max-width:60ch}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid #25242242}th{border:0}td:first-child{width:24%;font-weight:bold}td:last-child{padding-right:0}
+pre,code{font:inherit;overflow-wrap:anywhere}code{font-weight:bold;font-size:.94em}
+pre,blockquote{position:relative;white-space:pre-wrap;margin:2px 0 20px;padding:0 0 0 19px;border-left:1.5px solid var(--wine);font-size:15px}
+pre button{position:absolute;top:1px;right:0;font-size:12px;text-transform:uppercase;color:var(--wine)}
+.note{font-size:14px;margin:10px 0 15px}ol{margin:0 0 6px;padding-left:28px}li{margin-bottom:11px;padding-left:6px}
+#cover{padding:42px 44px 38px 55px;background:var(--paper)}
+.title{display:flex;align-items:flex-start;justify-content:space-between;color:#87857e;font-size:78px;text-align:right;line-height:.83;letter-spacing:-.075em;margin:0}
+h1{font-size:inherit;color:var(--wine);letter-spacing:inherit;line-height:inherit}
+#art{display:block;width:100%;height:auto;margin:auto 0}#cover footer{margin:0;padding:0;align-items:center;color:var(--wine)}
+#contents header{margin-bottom:160px}.toc{display:grid;margin-top:8px;gap:9px}.toc span{display:inline-block;width:46px;color:var(--wine)}#contents article{margin:14px 0}
+#projects header,#release header{margin-bottom:38px}#release td{padding-block:6px}
+#updates table td:nth-child(2){width:29%}
+#claude article{margin-top:22px}
+@media screen and (max-width:760px){html{font-size:15px}nav{justify-content:flex-start;overflow:auto;white-space:nowrap}section,#cover{margin:0 auto 15px;min-height:auto;padding:32px 22px}#cover{padding:6vw 6vw 6vw 8vw;min-height:133vw}.title{font-size:10vw}#contents header,header{margin-bottom:48px}article{grid-template-columns:1fr;gap:6px}article b span{display:inline;margin-right:8px}article>b{font-weight:bold}h2{font-size:38px}pre{padding:0 0 22px 10px;font-size:13px}pre button{top:auto;bottom:0}table{font-size:12px;table-layout:fixed}td,th{overflow-wrap:anywhere;padding-right:4px}header,th,footer{font-size:11px}#cover footer{font-size:10px}}
+@page{size:800px 1120px;margin:0}
+@media print{html{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,button{display:none}section{margin:0;height:1120px;break-after:page}section:last-child{break-after:auto}}
+@media print{
+section:not(#contents,#cover){line-height:1.32}
+header{margin-bottom:42px}
+article{margin:8px 0}
+th,td{padding-block:7px}
+h3{margin:15px 0 9px}
+#release ol{font-size:15px}
+#kit .lead,#updates .lead,#projects .lead{margin-bottom:16px}
+}
+</style>
+<nav aria-label="Index"><a href="#cover">Jutsu</a><a href="#contents">Index</a><a href="#kit">Toolkit</a><a href="#updates">Updates</a><a href="#agents">Codex</a><a href="#claude">Claude</a><a href="#projects">Projects</a><a href="#release">Release</a><button onclick="print()">Print</button></nav>
+<section id="cover"><div class="title"><h1>Jutsu</h1><div>Field<br>guide</div></div>
+<svg id="art" viewBox="0 0 700 726" role="img" aria-label="Exploded technical drawing of four layers of Jutsu">
+<defs>
+<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#262422" stroke-width=".95"/></pattern>
+<path id="blade" d="M0 -128Q9 -69 52 -48L27 -37Q-4 -46 0 -128Z"/>
+<g id="mark"><path fill-rule="evenodd" d="M0 -128 Q24 -26 128 0Q26 24 0 128 Q-24 26 -128 0Q-26 -24 0 -128Z M16 0A16 16 0 1 1-16 0A16 16 0 1 1 16 0"/></g>
+<path id="plate" d="M-210 -6L-12 -111Q0 -117 12 -111L210 -6Q222 0 210 6L12 111Q0 117 -12 111L-210 6Q-222 0 -210 -6Z"/>
+<g id="sheet" stroke="#252321" stroke-width="1.45" stroke-linejoin="round"><use href="#plate" y="10" fill="url(#lines)"/><use href="#plate" y="5" fill="#fff"/><use href="#plate" fill="#fff"/>
+<g fill="none" stroke-width=".9"><ellipse cx="-184" rx="6" ry="3"/><ellipse cx="184" rx="6" ry="3"/><ellipse cy="97" rx="6" ry="3"/></g></g>
+</defs>
+<g fill="none" stroke="#322e29" stroke-width="1"><path d="M74 164H163M74 294H163M74 424H163M74 554H163M91 141V580M84 171l14 -14M84 301l14 -14M84 431l14 -14M84 561l14 -14"/>
+<path d="M111 566L351 694M112 548L84 597M332 673L302 722M98 580L322 699M558 165l34 -63M331 47l25 -45M345 20l234 124"/>
+<path stroke-dasharray="6 6" d="M331 29V693M147 158V567M515 158V568M72 554H608"/></g>
+<g font-family="Helvetica,Arial" font-size="16" fill="#242323"><text x="64" y="233">¼</text><text x="64" y="363">¼</text><text x="64" y="493">¼</text><text transform="translate(431 56) rotate(28)">4 groups</text><text transform="translate(154 628) rotate(28)">14 skills</text></g>
+<g transform="translate(331 554)"><use href="#sheet"/><g stroke="#312d2b" stroke-width="1.1" fill="none"><path d="M-145 18 l52 -28"/><path d="M-130 26 l67 -36"/><path d="M-115 34 l82 -44"/><path d="M-100 42 l52 -28"/><path d="M-85 50 l67 -36"/><path d="M-70 58 l82 -44"/><path d="M-55 66 l52 -28"/></g><path d="M123 30H236l17 -17h25" fill="none" stroke="#252321"/><circle cx="123" cy="30" r="3" fill="#292724"/><text x="262" y="7" font-size="16" font-family="Helvetica,Arial">04</text><text x="262" y="33" font-family="Helvetica,Arial" font-size="13">Docs</text></g><g transform="translate(331 424)"><use href="#sheet"/><g stroke="#312d2b" stroke-width="1.1" fill="none"><path d="M-145 18 l52 -28"/><path d="M-130 26 l67 -36"/><path d="M-115 34 l82 -44"/><path d="M-100 42 l52 -28"/><path d="M-85 50 l67 -36"/><path d="M-70 58 l82 -44"/><path d="M-55 66 l52 -28"/></g><path d="M123 30H236l17 -17h25" fill="none" stroke="#252321"/><circle cx="123" cy="30" r="3" fill="#292724"/><text x="262" y="7" font-size="16" font-family="Helvetica,Arial">03</text><text x="262" y="33" font-family="Helvetica,Arial" font-size="13">Setup</text></g><g transform="translate(331 294)"><use href="#sheet"/><g stroke="#312d2b" stroke-width="1.1" fill="none"><path d="M-145 18 l52 -28"/><path d="M-130 26 l67 -36"/><path d="M-115 34 l82 -44"/><path d="M-100 42 l52 -28"/><path d="M-85 50 l67 -36"/><path d="M-70 58 l82 -44"/><path d="M-55 66 l52 -28"/></g><path d="M123 30H236l17 -17h25" fill="none" stroke="#252321"/><circle cx="123" cy="30" r="3" fill="#292724"/><text x="262" y="7" font-size="16" font-family="Helvetica,Arial">02</text><text x="262" y="33" font-family="Helvetica,Arial" font-size="13">Code</text></g><g transform="translate(331 164)"><use href="#sheet"/><g transform="scale(1 .53)" fill="none" stroke="#242222" stroke-width="1.9"><circle r="128" stroke-width="1" stroke-dasharray="5 6"/><use href="#mark" fill="url(#lines)"/><circle r="24"/><path d="M-162 0H162M0 -162V162" stroke-width="1"/></g><path d="M123 30H236l17 -17h25" fill="none" stroke="#252321"/><circle cx="123" cy="30" r="3" fill="#292724"/><text x="262" y="7" font-size="16" font-family="Helvetica,Arial">01</text><text x="262" y="33" font-family="Helvetica,Arial" font-size="13">Skills</text></g><g stroke="#292724" stroke-dasharray="4 5" fill="none"><path d="M147 164V554M515 164V554M331 261V651"/></g></svg>
+<footer>Portable tools for product work<br>Edition 0.7.0<svg width="48" height="48" viewBox="-130 -130 260 260"><use href="#mark" fill="currentColor"/></svg></footer></section>
+<section id="contents"><header>Advance copy, for review</header>
+<article><b>Title</b><p>JUTSU &nbsp; / &nbsp; FIELD GUIDE</p></article>
+<article><b>Author</b><p>COWBOY SHIBUYA</p></article>
+<article><b>Edition</b><p>0.7.0 &nbsp; / &nbsp; WORKING COPY</p></article>
+<article><b>About</b><p>A sidebar can take days to get right. The next project should start with the alignment, keyboard behavior and small corrections you already worked out. Jutsu keeps those decisions alongside the code and examples that show how they work.<br><br>The same idea applies to a custom icon, a page entrance or the timing of a product film. Take the parts you need. Let each project keep its own identity.</p></article>
+<article><b>Contents</b><div class="toc"><a href="#kit"><span>03</span>Inside the toolbox</a><a href="#updates"><span>04</span>How updates travel</a><a href="#agents"><span>05</span>Codex</a><a href="#claude"><span>06</span>Claude Code and other agents</a><a href="#projects"><span>07</span>Adopting a sidebar fix</a><a href="#release"><span>08</span>Publishing a revision</a></div></article><footer>Jutsu<span>02</span></footer></section><section id="kit"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>Inside the toolbox</h2>
+<p class="lead">Skills guide decisions. Foundations supply code.</p>
+<article><b><span class="small">01 / Skills</span>Judgment</b><p>Each <code>SKILL.md</code> explains when to use a skill and what to check. Keep its examples, references, videos and tests in the same folder.</p></article>
+<article><b><span class="small">02 / Foundations</span>Implementation</b><p><code>foundations/design-system</code> holds editable React components, layouts and motion. <code>foundations/ui</code> offers tokens, checks and blocks via shadcn. <code>foundations/motion</code> contains the Remotion studio and recipes.</p></article>
+<article><b><span class="small">03 / Setup</span>Environment</b><p><code>setup/</code> contains machine configuration to review and merge. The Claude settings example enables workflow, interface and web. Add content separately for video work.</p></article>
+<article><b><span class="small">04 / Docs</span>Memory</b><p>Jutsu records the reusable method. The product’s own <code>AGENTS.md</code>, <code>DESIGN.md</code> and <code>VIDEO.md</code> record local decisions, boundaries and exceptions.</p></article>
+<h3>Four plugins &nbsp; · &nbsp; fourteen skills</h3>
+<table><tr><th>Plugin</th><th>Skills included in this edition</th></tr>
+<tr><td>Workflow</td><td>cowboy-mode, setup-project, extract, learn</td></tr>
+<tr><td>Interface</td><td>adaptive-density, custom-icons, explicit-titles, interface-motion, shell-interactions, sidebar, sortable-tables</td></tr>
+<tr><td>Web</td><td>agent-ready-site, showcase</td></tr><tr><td>Content</td><td>product-video</td></tr></table>
+<p class="note">Try asking your agent to use sidebar for navigation and interface-motion for page entrances.</p>
+<footer><a href="#contents">Contents</a><span>03</span></footer></section>
+<section id="updates"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>How updates travel</h2>
+<p class="lead">A push makes a revision available. Adoption happens in two places.</p>
+<article><b>Agent</b><p>Refresh the installed plugin and start a fresh session. The agent can now use the new guidance.</p></article><article><b>Product</b><p>Review and merge the relevant code changes in the product. Deploy it through its normal release process.</p></article>
+<table><tr><th>What changed?</th><th>Who receives it?</th><th>What to do</th></tr>
+<tr><td>Existing skill</td><td>Agents using the updated plugin</td><td>Refresh that installation. Start a fresh session and check the skill.</td></tr>
+<tr><td>New skill</td><td>Users of its plugin group</td><td>Register its path, bump that plugin version and refresh. Install a new group explicitly.</td></tr>
+<tr><td>Copied folder</td><td>Only its local owner</td><td>Compare the full folder, including assets. Merge local edits and replace the old copy.</td></tr>
+<tr><td>UI or video code</td><td>Each product separately</td><td>Compare source or registry files, port the fix, test and ship in the product.</td></tr>
+<tr><td>Machine setup</td><td>Each configured machine</td><td>Review the settings diff. Merge the keys you want and keep local credentials private.</td></tr></table>
+<aside><h3>The rule of thumb</h3><p>Refresh once per shared agent installation. Adopt copied code once per owning project. A second laptop, remote host or separately scoped installation can be on a different revision.</p></aside>
+<p class="note">A Git pull refreshes your checkout. It leaves installed plugins and existing product files alone.</p>
+<footer><a href="#contents">Contents</a><span>04</span></footer></section>
+<section id="agents"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>Codex</h2>
+<p class="lead">After a release reaches the configured Git branch, update the environment where the agent runs.</p>
+<h3>Codex &nbsp; / &nbsp; first install</h3>
+<p>Add the marketplace once, then choose the plugins you want.</p>
+<pre>codex plugin marketplace add cowboyshibuya/jutsu
+codex plugin add interface@jutsu
+codex plugin add workflow@jutsu</pre>
+<h3>Codex &nbsp; / &nbsp; existing Git installation</h3>
+<pre>codex plugin marketplace upgrade jutsu
+codex plugin list</pre>
+<p>Check the enabled versions. To add video skills, run <code>codex plugin add content@jutsu</code>. Use <code>web@jutsu</code> for public sites. Start a new session and confirm it can find the expected skill.</p>
+<p class="note">An isolated Codex CLI 0.178.0 test upgraded interface from 0.2.0 to 0.6.0. If yours stays behind, verify the branch and source, then run <code>codex plugin add interface@jutsu</code> again. For a local source, update its checkout first.</p>
+<h3>On another machine</h3><p>Repeat the refresh wherever Codex runs, including remote hosts. A plugin installed on your laptop belongs to that installation. Check the version on the host that will actually do the work.</p><footer><a href="#contents">Contents</a><span>05</span></footer></section>
+<section id="claude"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>Claude Code and other agents</h2><p class="lead">Choose a plugin group for the work you do. A user installation can serve several projects. Check the installation scope before updating.</p><h3>Claude Code / first install</h3><pre>/plugin marketplace add cowboyshibuya/jutsu
+/plugin install interface@jutsu</pre>
+<p>For an existing installation, open <code>/plugin</code> → Marketplaces → jutsu → Update marketplace. Or choose Update now on one installed plugin. Run <code>/reload-plugins</code> if needed. Enable marketplace auto-update if you want background refreshes.</p>
+<p class="note">See <a href="https://code.claude.com/docs/en/plugins/install#keep-plugins-updated">Claude Code’s update guide</a>.</p><article><b>New groups</b><p>Installing interface makes its skills available. To work on videos, install <code>content@jutsu</code> separately. Updating interface alone will never enable content.</p></article><article><b>Manual copies</b><p>For an agent that reads skill folders, copy the complete folder from <code>skills/&lt;group&gt;/</code>. Keep a checkout for any referenced foundations. Compare both copies before replacing local edits.</p></article><article><b>Old guidance</b><p>If a fresh session still follows an older rule, ask the agent to identify the skill file it loaded. Check for duplicate folders and project-specific instructions.</p></article><footer><a href="#contents">Contents</a><span>06</span></footer></section>
+<section id="projects"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>Adopting a sidebar fix</h2>
+<p class="lead">A long project name breaks a sidebar row. You fix the grid in Jutsu and add a test. Who gets the fix?</p>
+<article><b><span class="small">01 / New work</span>Next project</b><p>After refreshing interface, ask the agent to use the sidebar skill. It can start with the revised NavSection and run the long-label check. The host still supplies the routes, names and brand.</p></article>
+<article><b><span class="small">02 / Local copy</span>Alabasta</b><p>Its existing sidebar stays as shipped. Compare the host row with <code>foundations/design-system/layouts/nav-row.tsx</code>. If the bug reproduces, bring across the grid constraint and verify truncation, hover, keyboard focus and the mobile drawer.</p></article>
+<article><b><span class="small">03 / Shared style</span>Tomcabs<br>&amp; Sybil</b><p>If both import the same sidebar package, fix it once and update both consumers. If they share only colors or have separate copies, inspect each implementation.</p></article>
+<h3>Prompt for a safe project update</h3>
+<blockquote>Compare this project’s sidebar with the latest Jutsu sidebar. Show me which fixes apply. Preserve our branding, routes and shortcuts. Port only the relevant changes, run the regression checks, and report what you verified.</blockquote>
+<h3>Record the change in the product</h3>
+<pre>Source     jutsu @ &lt;commit SHA&gt;
+Adopted    layouts/nav-row.tsx · long-label fix
+Kept       Local router, icons and spacing
+Checked    Desktop, mobile, keyboard, long labels</pre>
+<p class="note">Keep this note in DESIGN.md or VIDEO.md so the next agent can compare revisions. For registry items, inspect generated files before replacing local work.</p>
+<footer><a href="#contents">Contents</a><span>07</span></footer></section>
+<section id="release"><header>Jutsu &nbsp; / &nbsp; Field guide</header><h2>Publishing a revision</h2>
+<p class="lead">Publish only the reusable part of a change.</p>
+<h3>Version record &nbsp; / &nbsp; before publication</h3>
+<table><tr><th>Component</th><th>Origin main</th><th>Local draft</th><th>Codex here</th></tr>
+<tr><td>Marketplace</td><td>0.2.0</td><td>0.7.0</td><td>Git source</td></tr>
+<tr><td>Workflow</td><td>0.2.0</td><td>0.5.2</td><td>0.2.0</td></tr>
+<tr><td>Interface</td><td>0.2.0</td><td>0.6.0</td><td>0.2.0</td></tr>
+<tr><td>Web</td><td>0.2.0</td><td>0.2.0</td><td>0.2.0</td></tr>
+<tr><td>Content</td><td>Absent</td><td>0.1.1</td><td>Not installed</td></tr></table>
+<p class="note">Origin was at 4758a87. Check each plugin version separately from the marketplace version.</p>
+<h3>Release checklist</h3>
+<ol><li><b>Capture.</b> Use extract for a working example or learn for a recurring fix. Remove private assets and record the source and expected behavior.</li>
+<li><b>Register.</b> Add a new skill’s folder to the correct plugin in <code>.claude-plugin/marketplace.json</code>. Bump the affected plugin version for changes to its skills, examples or bundled dependencies.</li>
+<li><b>Rebuild when needed.</b> For registry changes, run the relevant command below. Include the generated <code>r/</code> files. Test the changed example in a clean host.</li></ol>
+<pre>node foundations/ui/scripts/build-registry.mjs
+node foundations/motion/build.mjs</pre>
+<ol start="4"><li><b>Publish.</b> Review the diff and untracked files, commit and push the approved revision. Note affected plugins and any manual adoption steps.</li>
+<li><b>Verify.</b> Refresh one installation, check the versions, then test in a fresh session. Roll back a product regression in the owning project.</li></ol>
+<footer><a href="#contents">Contents</a><span>08</span></footer></section>
+<script>
+document.querySelectorAll('pre').forEach(el=>{let val=el.textContent,b=document.createElement('button');b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(val);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el.firstChild);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1500)};el.append(b)})
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-25% 0px -65%'});document.querySelectorAll('section').forEach(s=>obs.observe(s))
+</script></html>

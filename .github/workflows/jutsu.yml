@@ -1,0 +1,21 @@
+name: Jutsu
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node foundations/ui/scripts/build-registry.mjs && node foundations/motion/build.mjs && git diff --exit-code -- foundations
+      - name: Validate skill paths and metadata
+        run: |
+          ruby -ryaml -rjson -e '
+            manifest = JSON.parse(File.read(".claude-plugin/marketplace.json"))
+            manifest.fetch("plugins").flat_map { |p| p.fetch("skills") }.each do |path|
+              spec = YAML.safe_load(File.read(File.join(path, "SKILL.md")).split("---", 3).fetch(1))
+              abort path unless spec.fetch("name") == File.basename(path) && !spec.fetch("description").empty?
+            end'

@@ -1,0 +1,260 @@
+/* Product roles layered over the shared semantic scale. */
+:root {
+  /* ── Surfaces ───────────────────────────────────────────────────────────────
+     Quiet professional. The frame is a soft grey shell around a white
+     page; neutrals that sit on a surface are transparent black or white, so a fill or a line reads
+     the same on any surface. */
+  --bg-app: light-dark(oklch(97.3% 0 0), #000000);            /* shell: window, sidebar */
+  --bg-surface: light-dark(#ffffff, oklch(15% 0 0));          /* page: the rounded panel */
+  --bg-subtle: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));   /* component fill */
+  --bg-hover: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));    /* hover on a transparent control */
+  --bg-pressed: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.105));
+  --bg-selected: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));
+  --bg-selected-hover: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.105));
+  --bg-raised: light-dark(#ffffff, oklch(25.2% 0 0));         /* modal: menus, popovers, dialogs */
+  --bg-card: light-dark(#ffffff, rgb(255 255 255 / 0.034));   /* a card on the page */
+  /* List groups and board columns are sunken; their items sit on them as white components. */
+  --bg-lane: light-dark(rgb(0 0 0 / 0.035), rgb(0 0 0 / 0.4));
+  --bg-item: light-dark(#ffffff, oklch(24% 0 0));
+  --bg-item-hover: light-dark(oklch(99% 0 0), oklch(26.5% 0 0));
+  --bg-item-chip: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));
+  --text-item-detail: light-dark(rgb(0 0 0 / 0.608), rgb(255 255 255 / 0.685));
+  --item-edge: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));
+  /* The standout: tooltips and the selection bar. */
+  --bg-tooltip: light-dark(oklch(23% 0 0), oklch(24.5% 0 0));
+  --text-tooltip: rgb(255 255 255 / 0.93);
+  --bg-scrim-chip: rgb(255 255 255 / 0.1);
+
+  --border-subtle: light-dark(rgb(0 0 0 / 0.024), rgb(255 255 255 / 0.034));
+  --border-default: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));
+  --border-strong: light-dark(rgb(0 0 0 / 0.153), rgb(255 255 255 / 0.172));
+  --border-divider: light-dark(rgb(0 0 0 / 0.063), rgb(255 255 255 / 0.071));
+
+  /* ── Foreground ─────────────────────────────────────────────────────────────
+     Primary, paragraph, secondary, tertiary: four alphas of black or white. */
+  --text-primary: light-dark(rgb(0 0 0 / 0.875), rgb(255 255 255 / 0.929));
+  --text-heading: var(--text-primary);
+  --text-reading: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.8));
+  --text-link: var(--text-muted);
+  --selection-fill: light-dark(rgb(0 144 255 / 0.2), rgb(0 144 255 / 0.35));
+  --selection-ink: var(--text-primary);
+  --text-secondary: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.8));
+  --text-muted: light-dark(rgb(0 0 0 / 0.66), rgb(255 255 255 / 0.72));
+  --text-disabled: light-dark(rgb(0 0 0 / 0.447), rgb(255 255 255 / 0.391));
+  --text-inert: light-dark(rgb(0 0 0 / 0.267), rgb(255 255 255 / 0.332));   /* a disabled control's text */
+
+  /* ── Action ─────────────────────────────────────────────────────────────────
+     Primary is the inverted solid: near-black in light, near-white in dark, flat. Brand blue is a
+     separate variant, and marks checked controls, focus and the product. */
+  --action-primary: light-dark(rgb(0 0 0 / 0.95), rgb(255 255 255 / 0.95));
+  --action-primary-hover: light-dark(rgb(0 0 0 / 0.8), rgb(255 255 255 / 0.8));
+  --action-primary-pressed: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.7));
+  --action-primary-text: light-dark(#ffffff, #000000);
+
+  --button-primary-surface: var(--action-primary);
+  --button-primary-hover-surface: var(--action-primary-hover);
+  --button-primary-pressed-surface: var(--action-primary-pressed);
+  --button-primary-text: var(--action-primary-text);
+  --button-primary-gloss: none;
+  --button-primary-shadow: none;
+
+  /* A checked control is the brand solid, flat. */
+  --checkbox-on-elevation: none;
+
+  /* Secondary: a white face with the resting shadow (in dark, a component fill on its edge). */
+  --button-neutral-surface: light-dark(#ffffff, rgb(255 255 255 / 0.071));
+  --button-neutral-hover-surface: light-dark(oklch(97.5% 0 0), rgb(255 255 255 / 0.105));
+  --button-neutral-shadow: var(--shadow-sm);
+  /* Text on a brand-blue or red fill: white in both themes. */
+  --on-color-text: #ffffff;
+  --action-accent: #0566ca;
+  --action-accent-hover: #0756ab;
+  --action-accent-soft: light-dark(rgb(0 144 255 / 0.09), rgb(0 119 255 / 0.22));
+  --action-gradient: linear-gradient(135deg, var(--accent-400) 0%, var(--accent-500) 52%, var(--accent-600) 100%);
+  --text-accent: light-dark(var(--accent-600), var(--accent-400));
+  --focus-ring: light-dark(#005dc4, #68b7ff);
+
+  /* Danger: Radix tomato. Solid for the confirm button, foreground for destructive menu items,
+     a faint wash behind them on hover. */
+  --danger: #c53721;
+  --danger-hover: #ae3019;
+  --danger-soft: light-dark(rgb(245 43 0 / 0.06), rgb(253 96 57 / 0.1));
+  --danger-soft-hover: light-dark(rgb(245 43 0 / 0.094), rgb(253 72 45 / 0.15));
+  --danger-text: light-dark(#b32916, #ffab99);
+  --danger-line: light-dark(rgb(255 53 0 / 0.17), rgb(255 100 71 / 0.35));
+
+  /* ── Fields ─────────────────────────────────────────────────────────────────
+     A white face with the resting shadow; on focus the brand focus colour rings it. */
+  --field-fill: light-dark(#ffffff, rgb(255 255 255 / 0.034));
+  --field-border: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.071));
+  --field-border-hover: light-dark(rgb(0 0 0 / 0.153), rgb(255 255 255 / 0.172));
+  --field-focus-border: var(--focus-ring);
+  --field-focus-ring: light-dark(rgb(0 144 255 / 0.2), rgb(0 144 255 / 0.3));
+  --field-error-halo: var(--danger-soft-hover);
+
+  /* ── Type ───────────────────────────────────────────────────────────────────
+     Interfere's scale: 13/20 is the interface (buttons, inputs, menus, rows), 15/24 reading text,
+     12/16 captions. 12px is the floor. Inter with its ss03 set (rounder quotes and commas). */
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --features-ui: "ss03";
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.01em;
+  --tracking-ui: 0em;
+  --size-meta: 12px;
+  --size-label: 13px;
+  --size-body: 15px;
+  --size-section: 18px;
+  --size-title: 20px;
+  --size-display: 28px;
+
+  /* ── Shape: radius grows with the control's height. ───────────────────────
+     24–28px controls 6, 32px+ fields 8, menus 10, cards and dialogs 12. Pills stay pills. */
+  --shape-control: 6px;      /* buttons, tabs, segmented controls */
+  --shape-control-lg: 8px;   /* 32px and 40px buttons */
+  --shape-chip: 4px;         /* badges, checkboxes, kbd */
+  --shape-field: 6px;        /* rows: menu items, list rows, pickers' options */
+  --shape-input: 8px;        /* inputs, selects, textareas, tooltips */
+  --shape-card: 12px;        /* cards, the page panel, dialogs */
+  --shape-menu: 10px;        /* menus, popovers */
+  --shape-row: 6px;
+
+  /* ── Elevation: the four recipes. ───────────────────────────────────────── */
+  --edge-highlight: inset 0 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.07));
+  --elevation-border: 0 0 0 1px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.07));
+  --elevation-card: var(--shadow-sm);
+  --elevation-large: var(--shadow-md);
+  --elevation-popover: var(--shadow-lg);
+  --elevation-dialog: var(--shadow-lg);
+  --elevation-toast: var(--shadow-md);
+  --scrim: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* ── Motion ─────────────────────────────────────────────────────────────── */
+  --ease-interaction: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-hover: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Every floating layer (menus, popovers, pickers, tooltips, the selection bar) appears and
+     leaves the same way: a fade, a small scale from its anchor and a short slide away from it.
+     Exits are quicker than entrances. src/lib/motion.ts mirrors these for JS-driven layers. */
+  --motion-pop-in: 180ms;
+  --motion-pop-out: 120ms;
+  --pop-scale: 0.96;
+  --pop-shift: 4px;
+  /* Quiet pages (empty states, not found) settle in once: each part rises 6px out of a light
+     blur, a beat after the one above it. */
+  --motion-settle: 480ms;
+  /* Every page change: the page rises 4px out of a slighter blur, once, quicker than a quiet
+     page's settle so moving around never waits on it. */
+  --motion-page: 280ms;
+  --page-rise: 4px;
+  --page-blur: 2px;
+  --settle-step: 70ms;
+
+  /* ── Empty states ───────────────────────────────────────────────────────── */
+  /* The dotted halo behind an empty state's mark, and the mark's ring: warm to cool, the one
+     place colour runs as a gradient outside the product's avatar. */
+  --halo-dot: light-dark(rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.24));
+  --halo-ring: linear-gradient(100deg, light-dark(#f2a07c, #d9764e) 0%, light-dark(#c9b5ee, #8e7cd9) 50%, light-dark(#86c0ff, #3f95ff) 100%);
+
+  /* ── Sizes: 24, 28, 32, 40. ─────────────────────────────────────────────── */
+  --size-control-sm: 24px;
+  --size-control-md: 28px;
+  --size-control: 32px;      /* fields, large buttons */
+  --size-control-lg: 40px;   /* extra large */
+  --size-row: 28px;          /* sidebar and menu rows */
+  --width-sidebar: 232px;
+  --inset-shell: 8px;        /* gap between the frame and the page panel */
+}
+
+@theme inline {
+  --color-ink-heading: var(--text-heading);
+  --color-ink-reading: var(--text-reading);
+  --shadow-highlight: var(--edge-highlight);
+  --default-transition-timing-function: var(--ease-interaction);
+  --color-button-primary: var(--button-primary-surface);
+  --color-button-primary-hover: var(--button-primary-hover-surface);
+  --color-button-primary-pressed: var(--button-primary-pressed-surface);
+  --color-button-primary-ink: var(--button-primary-text);
+  --background-image-button-gloss: var(--button-primary-gloss);
+  --shadow-button-primary: var(--button-primary-shadow);
+  --color-button-neutral: var(--button-neutral-surface);
+  --shadow-checkbox-on: var(--checkbox-on-elevation);
+  --shadow-button-neutral: var(--button-neutral-shadow);
+
+  --color-lane: var(--bg-lane);
+  --color-item: var(--bg-item);
+  --color-item-hover: var(--bg-item-hover);
+  --color-item-chip: var(--bg-item-chip);
+  --color-item-edge: var(--item-edge);
+  --color-ink-detail: var(--text-item-detail);
+  --color-raised: var(--bg-raised);
+  --color-card-surface: var(--bg-card);
+  --color-field-fill: var(--field-fill);
+  --color-knob: var(--on-color-text);
+  --color-tooltip-edge: var(--bg-scrim-chip);
+  --color-ink-inert: var(--text-inert);
+  --color-line-subtle: var(--border-subtle);
+  --color-brand-soft: var(--action-accent-soft);
+  --color-danger-line: var(--danger-line);
+  --color-button-neutral-hover: var(--button-neutral-hover-surface);
+  --shadow-border: var(--elevation-border);
+  --shadow-large: var(--elevation-large);
+  --radius-control-lg: var(--shape-control-lg);
+  --radius-input: var(--shape-input);
+  --spacing-control-sm: var(--size-control-sm);
+  --spacing-control-md: var(--size-control-md);
+  --font-weight-book: 450;
+  --color-selected-hover: var(--bg-selected-hover);
+  --color-line-divider: var(--border-divider);
+  --color-tooltip: var(--bg-tooltip);
+  --color-tooltip-ink: var(--text-tooltip);
+  --color-ink-accent: var(--text-accent);
+  --color-brand-hover: var(--action-accent-hover);
+  --color-brand-ink: var(--on-color-text);
+  --color-primary-fill: var(--action-primary);
+  --color-primary-fill-hover: var(--action-primary-hover);
+  --color-primary-fill-pressed: var(--action-primary-pressed);
+  --color-primary-ink: var(--action-primary-text);
+  --color-scrim: var(--scrim);
+
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-hover: var(--danger-soft-hover);
+  --color-danger-ink: var(--danger-text);
+
+  --color-field-line: var(--field-border);
+  --color-field-line-hover: var(--field-border-hover);
+  --color-field-focus: var(--field-focus-border);
+  --color-field-focus-ring: var(--field-focus-ring);
+  --color-field-error-halo: var(--field-error-halo);
+
+
+  --radius-chip: var(--shape-chip);
+  --radius-field: var(--shape-field);
+  --radius-menu: var(--shape-menu);
+
+  --shadow-toast: var(--elevation-toast);
+
+  --ease-out-quart: var(--ease-interaction);
+  --spacing-control: var(--size-control);
+  --spacing-control-lg: var(--size-control-lg);
+  --spacing-row: var(--size-row);
+  --spacing-sidebar: var(--width-sidebar);
+  --spacing-shell: var(--inset-shell);
+
+  --text-meta--line-height: 16px;
+  --text-label--line-height: 20px;
+  --text-body--line-height: 24px;
+  --text-section--line-height: 24px;
+  --text-title--line-height: 28px;
+  --text-display--line-height: 36px;
+}
+
+/* Accessible solid controls retain white text in both themes. */
+:root {
+  --warning-fill: #a34600;
+  --warning-hover: #883800;
+}
+@theme inline {
+  --color-warning-fill: var(--warning-fill);
+  --color-warning-hover: var(--warning-hover);
+}

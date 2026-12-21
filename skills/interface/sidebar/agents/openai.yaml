@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sidebar"
+  short_description: "Build aligned sidebars with folding sections and shortcuts"

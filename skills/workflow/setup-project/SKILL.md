@@ -1,14 +1,11 @@
 ---
 name: setup-project
-description: Set up a project the jutsu way, or bring an existing one up to it. Installs the foundation (tokens, shadcn bridge, token check, base blocks) from the registry, writes AGENTS.md and DESIGN.md from templates without overwriting what exists, wires the token check into the project's checks, and asks the product's open design decisions instead of guessing them. Use for /setup-project, "set up this project", "add the foundation", or "update the foundation". Runs only when invoked.
-disable-model-invocation: true
+description: Set up a new project or extend an existing one with selected Jutsu foundations, design system components, tokens, checks and project instructions. Use when asked to set up or update a project foundation.
 ---
 
 # Set up a project
 
-The method lives in the skills, the shared code in the foundation registry, and only the product's own decisions in the project. This skill installs the first two and asks for the third.
-
-Templates are in `../../../foundations/ui/templates/` from this file. The registry is served from `FOUNDATION_URL` (default `https://raw.githubusercontent.com/cowboyshibuya/jutsu/main/foundations/ui/r`); to test a local change, build it with `FOUNDATION_URL=http://127.0.0.1:4100/r node foundation/scripts/build-registry.mjs` and serve `foundation/` on that port (use `127.0.0.1`, not `localhost`, which can resolve to IPv6 and miss an IPv4-only server). Rebuild without `FOUNDATION_URL` before committing.
+Templates are in `../../../foundations/ui/templates/` from this file. The registry is served from `FOUNDATION_URL` (default `https://raw.githubusercontent.com/cowboyshibuya/jutsu/main/foundations/ui/r`); to test a local change, build it with `FOUNDATION_URL=http://127.0.0.1:4100/r node foundations/ui/scripts/build-registry.mjs` and serve `foundations/ui/` on that port (use `127.0.0.1`, not `localhost`, which can resolve to IPv6 and miss an IPv4-only server). Rebuild without `FOUNDATION_URL` before committing.
 
 ## Hard rules
 
@@ -17,7 +14,13 @@ Templates are in `../../../foundations/ui/templates/` from this file. The regist
 3. **Respect the project's boundaries.** Files its `AGENTS.md` protects (global CSS, config, middleware) are changed only with the person's word. If a release-age, install-script or network policy blocks an install, stop and ask instead of changing it.
 4. **Work on a branch.** Commit each step on a work branch; never push.
 
-## Steps
+## Choose the pieces
+
+Inspect the product first. For an existing design system adapt only missing pieces. For a new React and Tailwind package follow the [design system guide](../../../foundations/design-system/README.md). Use the product’s scope for imports and storage. Share identity only by explicit choice. Use custom-icons for entity artwork, interface-motion for transitions, sidebar for navigation and shell-interactions for overlay focus. Verify imports, keyboard behavior and the host build. Record local decisions in DESIGN.md.
+
+For video work use product-video and the [motion examples](../../../foundations/motion/README.md). For standalone UI tokens and blocks follow the registry steps below. Avoid installing two sets of tokens.
+
+## UI registry
 
 1. **Read the project.** Package manager (from the lockfile), framework, Tailwind version, whether shadcn is set up (`components.json`), existing `AGENTS.md`, `DESIGN.md`, tokens and shared components, the check command, and the git state. Create a work branch.
 2. **Ask once, in one message**, only what the repository does not answer:
@@ -39,8 +42,4 @@ Templates are in `../../../foundations/ui/templates/` from this file. The regist
 
 ## Updating an existing setup
 
-For "update the foundation": re-add each installed item and review the diff before accepting (`shadcn add <url> --dry-run`, then `--diff <file>` where the CLI supports it; otherwise compare the item's file with the local copy). Local changes win: list conflicts for the person instead of overwriting them. Re-run the token check and the full check.
-
-## Promoting back
-
-When a block is built the same way in two projects, propose moving it into `foundations/ui/blocks/` with its `.md`, an entry in `foundations/ui/registry.json`, and a rebuild of `r/`. A block used once stays in its project.
+For a registry installation re-add each installed item and review the diff before accepting (`shadcn add <url> --dry-run`, then `--diff <file>` where the CLI supports it; otherwise compare the item's file with the local copy). Local changes win: list conflicts for the person instead of overwriting them. Re-run the token check and the full check.

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "motion",
+  "homepage": "https://github.com/cowboyshibuya/jutsu/tree/main/foundations/motion",
+  "items": [
+    {
+      "name": "motion-core",
+      "type": "registry:file",
+      "title": "Motion Core",
+      "dependencies": [
+        "remotion@4.0.547"
+      ],
+      "files": [
+        {
+          "path": "src/motion/hooks/cue.ts",
+          "type": "registry:file",
+          "target": "src/motion/hooks/cue.ts"
+        },
+        {
+          "path": "src/motion/hooks/time.ts",
+          "type": "registry:file",
+          "target": "src/motion/hooks/time.ts"
+        },
+        {
+          "path": "src/motion/theme/amber-night-keynote.ts",
+          "type": "registry:file",
+          "target": "src/motion/theme/amber-night-keynote.ts"
+        },
+        {
+          "path": "src/motion/theme/crimson-keynote.ts",
+          "type": "registry:file",
+          "target": "src/motion/theme/crimson-keynote.ts"
+        },
+        {
+          "path": "src/motion/theme/night-keynote.ts",
+          "type": "registry:file",
+          "target": "src/motion/theme/night-keynote.ts"
+        },
+        {
+          "path": "src/motion/theme/theme.ts",
+          "type": "registry:file",
+          "target": "src/motion/theme/theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "motion-components",
+      "type": "registry:file",
+      "title": "Motion Components",
+      "registryDependencies": [
+        "{{base}}/motion-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/motion/components/camera-rig.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/camera-rig.tsx"
+        },
+        {
+          "path": "src/motion/components/dial.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/dial.tsx"
+        },
+        {
+          "path": "src/motion/components/fluted-backdrop.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/fluted-backdrop.tsx"
+        },
+        {
+          "path": "src/motion/components/glass-card.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/glass-card.tsx"
+        },
+        {
+          "path": "src/motion/components/headline.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/headline.tsx"
+        },
+        {
+          "path": "src/motion/components/perspective-list.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/perspective-list.tsx"
+        },
+        {
+          "path": "src/motion/components/product-surface.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/product-surface.tsx"
+        },
+        {
+          "path": "src/motion/components/safe-zones.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/safe-zones.tsx"
+        },
+        {
+          "path": "src/motion/components/stage.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/stage.tsx"
+        },
+        {
+          "path": "src/motion/components/toggle.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/toggle.tsx"
+        },
+        {
+          "path": "src/motion/components/wheel.tsx",
+          "type": "registry:file",
+          "target": "src/motion/components/wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion-recipes",
+      "type": "registry:file",
+      "title": "Motion Recipes",
+      "registryDependencies": [
+        "{{base}}/motion-core.json"
+      ],
+      "dependencies": [
+        "lucide-react@0.552.0"
+      ],
+      "files": [
+        {
+          "path": "src/motion/recipes/brand-lockup.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/brand-lockup.tsx"
+        },
+        {
+          "path": "src/motion/recipes/converge.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/converge.tsx"
+        },
+        {
+          "path": "src/motion/recipes/document-reveal.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/document-reveal.tsx"
+        },
+        {
+          "path": "src/motion/recipes/row-embed.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/row-embed.tsx"
+        },
+        {
+          "path": "src/motion/recipes/spring-stack.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/spring-stack.tsx"
+        },
+        {
+          "path": "src/motion/recipes/typed-text.tsx",
+          "type": "registry:file",
+          "target": "src/motion/recipes/typed-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion-audio",
+      "type": "registry:file",
+      "title": "Motion Audio",
+      "registryDependencies": [
+        "{{base}}/motion-core.json"
+      ],
+      "files": [
+        {
+          "path": "scripts/make-sfx.ts",
+          "type": "registry:file",
+          "target": "scripts/make-sfx.ts"
+        },
+        {
+          "path": "src/motion/audio/cues.tsx",
+          "type": "registry:file",
+          "target": "src/motion/audio/cues.tsx"
+        },
+        {
+          "path": "src/motion/audio/mix.tsx",
+          "type": "registry:file",
+          "target": "src/motion/audio/mix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion-studio",
+      "type": "registry:file",
+      "title": "Motion Studio",
+      "registryDependencies": [
+        "{{base}}/motion-core.json",
+        "{{base}}/motion-components.json",
+        "{{base}}/motion-recipes.json",
+        "{{base}}/motion-audio.json"
+      ],
+      "dependencies": [
+        "@remotion/bundler@4.0.547",
+        "@remotion/renderer@4.0.547",
+        "@remotion/install-whisper-cpp@4.0.547"
+      ],
+      "files": [
+        {
+          "path": "scripts/layout.ts",
+          "type": "registry:file",
+          "target": "scripts/layout.ts"
+        },
+        {
+          "path": "scripts/render.ts",
+          "type": "registry:file",
+          "target": "scripts/render.ts"
+        },
+        {
+          "path": "scripts/stills.ts",
+          "type": "registry:file",
+          "target": "scripts/stills.ts"
+        },
+        {
+          "path": "scripts/transcribe.ts",
+          "type": "registry:file",
+          "target": "scripts/transcribe.ts"
+        },
+        {
+          "path": "src/qa/layout-probe.tsx",
+          "type": "registry:file",
+          "target": "src/qa/layout-probe.tsx"
+        },
+        {
+          "path": "src/videos/timeline.ts",
+          "type": "registry:file",
+          "target": "src/videos/timeline.ts"
+        },
+        {
+          "path": "src/qa/inspect.ts",
+          "type": "registry:file",
+          "target": "src/qa/inspect.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+@import "@fontsource-variable/inter/index.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter Variable", sans-serif;
+  color: white;
+}

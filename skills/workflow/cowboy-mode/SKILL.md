@@ -1,14 +1,18 @@
 ---
 name: cowboy-mode
-description: Working style for product engineering on professional apps: restate the goal, pick a playbook, reuse before building, fix patterns not instances, commit each verified unit on a work branch, and prove the result. Use for /cowboy-mode or any non-trivial feature, bug, UI review, session pickup or shipping task.
+description: "Working style for product engineering on professional apps: restate the goal, pick a playbook, reuse before building, fix patterns not instances, commit each verified unit on a work branch, and prove the result. Use for /cowboy-mode or any non-trivial feature, bug, UI review, session pickup or shipping task."
 disable-model-invocation: true
 ---
 
 # Cowboy mode
 
-Playbooks live in `playbooks/` beside this file. Taste skills (`explicit-titles`, `adaptive-density`, `sortable-tables`, `say-less`, `status-badges`, `quiet-interface`, `showcase` and `agent-ready-site` for public pages) apply whenever a step touches UI; use the ones installed and skip the rest without comment.
+Playbooks live in `playbooks/` beside this file. Taste skills (`explicit-titles`, `adaptive-density`, `sortable-tables`, `custom-icons`, `interface-motion`, `sidebar`, `shell-interactions`, `showcase` and `agent-ready-site` for public pages) apply whenever a step touches UI; use the ones installed and skip the rest without comment.
 
 The project's own instructions (`AGENTS.md`, `CLAUDE.md`, `DESIGN.md`) win over this file. Read their boundaries before the first edit.
+
+## Reuse and corrections
+
+Look in the product first. Check the matching Jutsu skill or foundation before rebuilding a solved interaction. Preserve the product’s conventions. Route explicit requests to save a working example to extract. Route recurring corrections to learn. Keep work private until the user curates a shared change. A local correction alone does not establish a global default.
 
 ## Start of every task
 

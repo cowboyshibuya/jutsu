@@ -1,0 +1,12 @@
+{
+  "audio": "audio/portrait.mp3",
+  "words": [
+    {"text":"Plan","startMs":0,"endMs":310,"heard":"Plan"},
+    {"text":"your","startMs":310,"endMs":510,"heard":"your"},
+    {"text":"day.","startMs":510,"endMs":900,"heard":"day"},
+    {"text":"Pick","startMs":1600,"endMs":1850,"heard":"Pick"},
+    {"text":"a","startMs":1850,"endMs":1930,"heard":"a"},
+    {"text":"task.","startMs":1930,"endMs":2360,"heard":"task"},
+    {"text":"Focus.","startMs":3100,"endMs":3740,"heard":"Focus"}
+  ]
+}

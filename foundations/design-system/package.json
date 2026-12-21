@@ -1,0 +1,28 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.79.0",
+    "motion": "^12.0.0",
+    "tailwind-merge": "^3.7.1"
+  },
+  "name": "@example/design-system",
+  "exports": {
+    "./theme.css": "./styles/index.css",
+    "./theme": "./lib/theme.ts",
+    "./motion": "./lib/motion.ts",
+    "./cn": "./lib/utils.ts",
+    "./primitives/*": "./primitives/*.tsx",
+    "./interactions/*": "./interactions/*.tsx",
+    "./layouts/*": "./layouts/*.tsx"
+  }
+}

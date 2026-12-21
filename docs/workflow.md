@@ -4,27 +4,7 @@ This is the operating manual: how the pieces fit, what to type, and how the syst
 
 ## The pieces
 
-```
-┌──────────────────────────── Git: this repository ─────────────────────────────┐
-│                                                                               │
-│   workflow: cowboy-mode (router)          interface + web: taste skills       │
-│   ├─ playbooks/feature-ui                 ├─ explicit-titles                  │
-│   ├─ playbooks/bug-fix                    ├─ adaptive-density                 │
-│   │                                       ├─ sortable-tables                  │
-│   ├─ playbooks/ui-review      ── uses ──▶ ├─ showcase                         │
-│   ├─ playbooks/session-pickup             └─ agent-ready-site                 │
-│   └─ playbooks/shipping                                                       │
-│                                                                               │
-└───────────────────────────────────────────────────────────────────────────────┘
-          │ reads first, and obeys                    │ optional
-          ▼                                           ▼
-┌──── each project ────────────┐        ┌──────────── Alabasta ─────────────────┐
-│ AGENTS.md  (boundaries,      │◀───────│ project rules (scoped, human-signed),  │
-│            commands, rules)  │ emits  │ tasks, decisions, resolutions          │
-│ DESIGN.md  (taste, tokens,   │        │ ▲ agents read task context and submit  │
-│            components)       │        │ │ a resolution through the MCP bridge  │
-└──────────────────────────────┘        └───────────────────────────────────────┘
-```
+Use the [toolbox index](../README.md) to find a skill or implementation. Each skill lives in skills/group/name with its own examples and references. Larger reusable code lives in [foundations](../foundations/).
 
 - **The router** (`cowboy-mode`) is how an agent works: its start-of-task routine, non-negotiables, principles, autonomy limits and reply style.
 - **Playbooks** are step lists for one kind of task. The router copies the matching one into the task list.
@@ -43,7 +23,9 @@ Why skills live in Git and rules live in Alabasta: [architecture.md](architectur
 
 ### Once per project
 
-Run `/workflow:setup-project`. It:
+Use /workflow:setup-project when a project needs foundations. Read the existing code first. Pick individual pieces from the [design system](../foundations/design-system/README.md) or follow the UI registry workflow below. Keep the product’s identity and conventions.
+
+For a shadcn setup the agent
 
 1. reads the project (package manager, framework, Tailwind, shadcn, existing docs and tokens) and works on a branch;
 2. asks you, in one message, only what the repository cannot answer: what the product is, the accent and typefaces (or "decide later"), the boundaries, and anything that deliberately differs from the taste skills;
@@ -112,6 +94,10 @@ you correct an agent ──▶ the correction repeats ──▶ mine it ──�
         └──────────────────────── gaps found go back into the skill ◀─────────────────┘
 ```
 
+### Capture or correct
+
+Use `/workflow:extract save this entrance` for a working implementation. The agent records a private draft, isolates the effect and checks the result. Use `/workflow:learn the sidebar closes when opening a submenu` for a correction. The agent reproduces it locally and against a shared example when one exists before deciding ownership. Both skills require explicit curation before a shared change.
+
 ### 1. Notice repeats
 
 A correction you give twice is a candidate. One-off taste calls are not.
@@ -174,31 +160,3 @@ A new or changed skill is not done until it has been used on real work. Every sk
    The descriptions load into every session (about 1,000 tokens for the seven skills today); the body loads only when used (about 2–2.5k tokens each).
 7. **Register it**: add its path to its group's plugin in `.claude-plugin/marketplace.json` (a new group gets a new plugin entry), add it to the README table, and, for a taste skill, to the router's list.
 8. **Test it on real work** before trusting it.
-
-## Status
-
-### Built
-
-- Router and five playbooks, from 289 of your Tomcabs messages.
-- Taste skills: explicit-titles, adaptive-density, sortable-tables, showcase, agent-ready-site.
-- One marketplace, `jutsu`, with a plugin per group: `workflow`, `interface`, `web`.
-- `setup-project` and the UI foundation registry: tokens (light and dark), shadcn bridge, token check, `PageHeader`, `Metric`, `EmptyState`, templates.
-
-### Planned
-
-| Next | Why |
-| --- | --- |
-| `say-less` | Short labels, data written for people, one word per concept |
-| `status-badges` | Status as icon plus tooltip on one colour map; mined six times |
-| `quiet-interface` | The philosophy: fewer primary choices, power behind a simple surface; write last |
-| `edit-in-place` | Whatever starts an edit becomes the actions that end it |
-| `improve-interface` | Audit a whole app against the taste skills and write self-contained plans, or Alabasta tasks, for cheaper agents |
-| `correct` / `reflect` | Turn the improvement loop above into commands |
-
-### Open
-
-- Fill `skills/docs/` (a handbook skill is the first candidate) and `skills/general/`; each becomes a plugin when it has its first skill.
-- Move the machine setup into `setup/`.
-- Remove the frozen `foundation/r/` copy once no project installs from the old URL.
-- Tighten the skill descriptions to lower the always-loaded cost.
-- Check whether `npx skills add` finds skills nested in `skills/<group>/`; add a fallback if not.

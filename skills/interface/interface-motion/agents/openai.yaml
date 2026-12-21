@@ -1,0 +1,3 @@
+interface:
+  display_name: "Interface Motion"
+  short_description: "Animate page arrivals, anchored menus and content swaps"

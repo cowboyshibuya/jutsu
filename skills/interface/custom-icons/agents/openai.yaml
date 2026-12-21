@@ -1,0 +1,3 @@
+interface:
+  display_name: "Custom Icons"
+  short_description: "Draw filled SVG glyphs and map them to product concepts"

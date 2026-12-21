@@ -1,0 +1,5 @@
+node_modules/
+out/
+whisper.cpp/
+public/sfx/
+public/music.wav
