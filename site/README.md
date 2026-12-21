@@ -20,4 +20,6 @@ The Vercel project `jutsu` watches `cowboyshibuya/jutsu` on GitHub. Each push to
 
 Successful production builds serve https://jutsu.cowboyshibuya.dev. Check the commit SHA in Vercel Deployments if a change is missing. A failed build leaves the last successful deployment live. The GitHub Actions documentation job checks the build independently.
 
+The build includes a content hash in CSS and JavaScript filenames. Keep these URLs versioned so returning visitors get the matching assets when the HTML changes.
+
 The HTML documentation rebuilds from source. The PDF is a fixed edition. Update docs/Jutsu.pdf and docs/field-guide.html together when preparing a new edition.

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync as read, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { marked } from "marked";
@@ -90,10 +91,18 @@ for (const [source, target] of [
     [`node_modules/@fontsource-variable/${font}/files/${font}-latin-wght-normal.woff2`, font + ".woff2"],
     [`node_modules/@fontsource-variable/${font}/LICENSE`, font + "-license.txt"],
   ]),
-  ["style.css", "style.css"],
-  ["app.js", "app.js"],
 ])
   put(target, read(source));
+// HTML revalidates immediately, but the CDN caches scripts and styles for hours.
+function asset(name, extension) {
+  const data = read(name + "." + extension);
+  const hash = createHash("sha256").update(data).digest("hex").slice(0, 16);
+  const path = `/assets/${name}.${hash}.${extension}`;
+  put(path, data);
+  return path;
+}
+const stylesheet = asset("style", "css");
+const script = asset("app", "js");
 const guide = src("docs/field-guide.html");
 const star = guide.match(/<g id="mark">(.+?)<\/g>/)[1];
 const logo = '<svg aria-hidden="true" viewBox="-130 -130 260 260" fill="currentColor">' + star + "</svg>";
@@ -187,7 +196,7 @@ function render(path, name, summary, body) {
   };
   put(
     path + "index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'light'}catch{}</script><script defer src="/app.js"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'light'}catch{}</script><script defer src="${script}"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
   );
 }
 render(
@@ -211,7 +220,7 @@ for (const [i, p] of pages.entries()) {
   const html = enhance(marked(p.md))
     .replace(/<li><a href="([^"]+)">([^<]+)<\/a> — ([^<]+)<\/li>/g, (all, href, label, task) =>
       p.id === "skills"
-        ? `<li class="entry"><a href="${href}"><strong>${label}</strong>${task}${arrow}</a></li>`
+        ? `<li class="entry"><a href="${href}"><strong>${label}</strong> <span>${task}</span>${arrow}</a></li>`
         : all,
     )
     .replace(/href="([^"#]+)"/g, (all, href) => {
@@ -282,7 +291,7 @@ put(
 put("robots.txt", "User-agent: *\nAllow: /\nSitemap: " + url + "/sitemap.xml\n");
 put(
   "404.html",
-  '<!doctype html><title>Page missing · Jutsu</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h1>Page missing</h1><a href="/docs/">Return to documentation →</a></main>',
+  `<!doctype html><title>Page missing · Jutsu</title><link rel="stylesheet" href="${stylesheet}"><main class="wrap"><h1>Page missing</h1><a href="/docs/">Return to documentation →</a></main>`,
 );
 
 // Validate the static output, including links generated from Markdown.
@@ -290,6 +299,8 @@ const routes = new Set(["/", ...index.map((item) => item.href)]);
 if (routes.size !== pages.length + 1) throw Error("Duplicate documentation route");
 for (const route of routes) {
   const html = read(join("dist", route, "index.html"), "utf8");
+  if (!html.includes(`href="${stylesheet}"`) || !html.includes(`src="${script}"`))
+    throw Error("Missing versioned assets on " + route);
   if (html.split("<h1>").length !== 2) throw Error("Expected one title on " + route);
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     if (!href.startsWith("/") && !href.startsWith("#")) continue;
