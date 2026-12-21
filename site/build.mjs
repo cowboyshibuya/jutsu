@@ -146,7 +146,7 @@ const index = pages.map(({ id, name, group, md }) => ({
   href: link(id),
   name,
   group,
-  terms: text(marked(md)).toLowerCase().slice(0, 480),
+  terms: [text(marked(md)).slice(0, 480), ...(md.match(/^## .+$/gm) ?? [])].join(" ").toLowerCase(),
 }));
 put("search.json", JSON.stringify(index));
 let short = "# Jutsu\n\n> " + description + "\n\n## Documentation\n",
@@ -232,10 +232,14 @@ for (const route of routes) {
   const html = read(join("dist", route, "index.html"), "utf8");
   if (html.split("<h1>").length !== 2) throw Error("Expected one title on " + route);
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
-    if (href.startsWith("#") && !html.includes('id="' + href.slice(1) + '"'))
-      throw Error("Missing anchor " + route + href);
-    if (href.startsWith("/") && !routes.has(href) && !existsSync(join("dist", href)))
+    if (!href.startsWith("/") && !href.startsWith("#")) continue;
+    const [target, fragment] = href.startsWith("#") ? [route, href.slice(1)] : href.split("#");
+    if (!routes.has(target) && !existsSync(join("dist", target)))
       throw Error("Broken link from " + route + " to " + href);
+    if (fragment && routes.has(target)) {
+      const page = target === route ? html : read(join("dist", target, "index.html"), "utf8");
+      if (!page.includes('id="' + fragment + '"')) throw Error("Missing anchor " + target + "#" + fragment);
+    }
   }
 }
 console.log("Built and checked", routes.size, "pages");

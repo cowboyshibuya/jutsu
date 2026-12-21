@@ -85,6 +85,39 @@ Replace interface in the install command with workflow, web or content. See the 
     "Use cases",
     "Start from the problem you want to solve. Copy a prompt and adapt it to your project.",
     `
+## Update Jutsu
+
+Use this when a new release is available or your agent still follows an old rule. Run it wherever your agent works, including a remote machine if you use one.
+
+~~~text
+Read ${url}/docs/updates/ and update Jutsu in this agent environment.
+
+1. Identify how Jutsu is installed and list the current plugin versions.
+2. Refresh the installed groups from their configured source. For manual copies, show me the diff before replacing local edits.
+3. Report the versions before and after, any new skills and whether I need a new session. Flag duplicate skills that may take precedence.
+
+Leave project files unchanged. List any relevant foundation fixes separately.
+~~~
+
+**Check the result.** Start a fresh session and ask which Jutsu skill file the agent would use for a sidebar fix. To bring the fix into your app, follow [Update a project](/docs/updates/#update-a-project).
+
+## Set up Jutsu in an existing project
+
+Open the repository in your coding agent. Start with the skills that fit the project. You can keep your current stack, components and design tokens.
+
+~~~text
+Read ${url}/docs/install/ and set up Jutsu for this existing project.
+
+1. Inspect the project instructions, stack, design system, checks and installed skills.
+2. Reuse any existing Jutsu installation. Add workflow@jutsu if missing and interface@jutsu if this project has a UI. Respect local installation policies.
+3. Use setup-project to add only missing guidance to the project's agent instructions. Point future agents to our existing components and checks.
+4. Show the diff and verify the skills are available. Recommend one useful first task.
+
+Keep application code, dependencies and styles unchanged. Propose any foundation changes separately.
+~~~
+
+**Check the result.** Ask the agent to review an existing screen with [adaptive density](/docs/adaptive-density/) without editing it. The review should refer to your own components and suggest a specific check at phone width.
+
 ## Build a new interface
 
 Pair [custom icons](/docs/custom-icons/) with the [design system](/docs/design-system/). Let the product choose the palette and type.
