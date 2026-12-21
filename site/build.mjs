@@ -1,7 +1,7 @@
 import { readFileSync as read, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { marked } from "marked";
-import { url, repo, description, guides, prompt, examples } from "./content.mjs";
+import { url, repo, description, guides, prompt, examples, install, tasks } from "./content.mjs";
 
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
@@ -65,14 +65,14 @@ pages.splice(4, 0, {
         "\n\n" +
         skills
           .filter((s) => s.group === g.name)
-          .map((s) => "- [" + title(s.id) + "](" + link(s.id) + ")")
+          .map((s) => "- [" + title(s.id) + "](" + link(s.id) + ") — " + tasks[s.id])
           .join("\n"),
     )
     .join("\n\n"),
 });
 for (const { path, id, group } of skills) {
-  if (!examples[id]) throw Error("Missing example for " + id);
-  filePage(id, title(id), title(group), path, "");
+  if (!examples[id] || !tasks[id]) throw Error("Missing example for " + id);
+  filePage(id, title(id), title(group), path, tasks[id] + ".");
   const p = pages.at(-1);
   p.md = "## Try it" + prompt(id, examples[id]) + "\n## Instructions\n\n" + p.md;
 }
@@ -86,8 +86,10 @@ const put = (path, data) => {
 };
 for (const [source, target] of [
   ["../docs/Jutsu.pdf", "Jutsu.pdf"],
-  ["node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "geist.woff2"],
-  ["node_modules/@fontsource-variable/geist/LICENSE", "font-license.txt"],
+  ...["inter", "geist-mono"].flatMap((font) => [
+    [`node_modules/@fontsource-variable/${font}/files/${font}-latin-wght-normal.woff2`, font + ".woff2"],
+    [`node_modules/@fontsource-variable/${font}/LICENSE`, font + "-license.txt"],
+  ]),
   ["style.css", "style.css"],
   ["app.js", "app.js"],
 ])
@@ -121,7 +123,59 @@ const github = icon(
   '<path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.6-1-2 3.8-.4 6.5-1.8 6.5-6 0-1.6-.6-2.8-1.6-3.8.2-.8.3-2.1-.2-3.5-1.4 0-2.9.9-3.7 1.5a15 15 0 0 0-6 0C8 3.5 6.7 2.7 5.3 2.7c-.5 1.4-.4 2.7-.2 3.5C4 7.2 3.5 8.4 3.5 10c0 4.2 2.7 5.6 6.5 6-.6.5-1 1-1 2v2"/>',
 );
 const search = icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
-const head = `<header><div class="wrap"><a class="brand" href="/">${logo}Jutsu</a><nav><a href="/docs/">Documentation</a><a href="/Jutsu.pdf">Field guide ↗</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a aria-label="GitHub" href="${repo}">${github}</a></div></header>`;
+
+const copyIcon = icon(
+  '<rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/>',
+);
+const check = icon('<path d="m5 12 4 4L19 6"/>');
+const terminal = icon('<path d="m4 6 6 6-6 6m9 0h7"/>');
+const bubble = icon(
+  '<path d="M7 18 3 21V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H7Z"/><path d="M8 9h8m-8 4h5"/>',
+);
+const brackets = icon('<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>');
+const plus = icon('<path d="M5 12h14M12 5v14"/>');
+const arrow = icon('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+const copyButton = `<button class="copy" aria-live="polite"><span>${copyIcon}Copy</span><span hidden>${check}Copied</span></button>`;
+function snippet(_, lang = "plain", code) {
+  const command = code.startsWith("/plugin ");
+  const isPrompt = lang === "text" && !command;
+  const label = command
+    ? "Claude Code"
+    : isPrompt
+      ? "Agent prompt"
+      : { sh: "Terminal", bash: "Terminal", tsx: "TSX", json: "JSON", css: "CSS" }[lang] || "Code";
+  const glyph = isPrompt ? bubble : command || label === "Terminal" ? terminal : brackets;
+  if (isPrompt) {
+    // Keep the canonical URL in textContent when copying the example.
+    code = code.replace(/^Use the Jutsu ([\w-]+) skill \(([^)]+)\)/, (all, id, href) =>
+      href === url + link(id)
+        ? `Use the Jutsu <a href="${link(id)}">${id} skill</a><span hidden> (${href})</span>`
+        : all,
+    );
+  }
+  return `<pre class="snippet${isPrompt ? " prompt" : ""}"><span class="strip">${glyph}${label}${copyButton}</span><code class="language-${lang}">${code.trimEnd()}</code></pre>`;
+}
+const enhance = (html) =>
+  html.replace(/<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g, snippet);
+const installer = `<div class="installer">
+<div class="install-head"><div class="switch" role="group" aria-label="Install interface skills"><button aria-pressed="true" data-agent="codex">Codex</button><button aria-pressed="false" data-agent="claude">Claude Code</button></div><a href="/docs/install/">Interface skills</a></div>
+${Object.entries(install)
+  .map(
+    ([id, code]) =>
+      `<div id="${id}" ${id === "claude" ? "hidden" : ""}>${code
+        .split("\n")
+        .map((line) => `<div class="command"><code>${esc(line)}</code>${copyButton}</div>`)
+        .join("")}</div>`,
+  )
+  .join("")}
+</div>`;
+const featured = ["sidebar", "interface-motion", "custom-icons", "product-video", "learn"]
+  .map(
+    (id) =>
+      `<details><summary>${tasks[id]}<small>${title(id)}</small>${plus}</summary><div>${enhance(marked(prompt(id, examples[id])))}<a href="${link(id)}">Open skill guide ${arrow}</a></div></details>`,
+  )
+  .join("");
+const head = `<header><div class="wrap"><a class="brand" href="/">${logo}Jutsu</a><nav><a href="/docs/">Docs</a><a href="/docs/skills/">Skills</a><a href="/Jutsu.pdf">Field guide ↗</a></nav><button id="theme" aria-label="Toggle theme">${sun}</button><a aria-label="GitHub" href="${repo}">${github}</a></div></header>`;
 function render(path, name, summary, body) {
   const canonical = url + path;
   const data = {
@@ -140,7 +194,8 @@ render(
   "/",
   "A portable toolbox for coding agents",
   description,
-  `<main class="hero wrap"><div><h1>Jutsu</h1><p>${description}</p><div class="actions"><a class="primary" href="/docs/">Read the docs <span>→</span></a><a href="/docs/use-cases/">Use cases</a></div></div>${art}</main><footer class="wrap"><a href="https://cowboyshibuya.dev">Cowboy Shibuya ↗</a><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
+  `<main class="wrap"><section class="hero"><div><h1>Jutsu</h1><p>${description}</p>${installer}<div class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/use-cases/">Use cases ${arrow}</a></div></div>${art}</section>
+<section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="https://cowboyshibuya.dev">Cowboy Shibuya ↗</a><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
 );
 const index = pages.map(({ id, name, group, md }) => ({
   href: link(id),
@@ -153,7 +208,12 @@ let short = "# Jutsu\n\n> " + description + "\n\n## Documentation\n",
   full = "";
 for (const [i, p] of pages.entries()) {
   const toc = [];
-  const html = marked(p.md)
+  const html = enhance(marked(p.md))
+    .replace(/<li><a href="([^"]+)">([^<]+)<\/a> — ([^<]+)<\/li>/g, (all, href, label, task) =>
+      p.id === "skills"
+        ? `<li class="entry"><a href="${href}"><strong>${label}</strong>${task}${arrow}</a></li>`
+        : all,
+    )
     .replace(/href="([^"#]+)"/g, (all, href) => {
       if (href.startsWith("/") || href.includes(":")) return all;
       const path = join(dirname(p.path), href);

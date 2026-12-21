@@ -8,25 +8,42 @@ $("#theme").onclick = () => {
 };
 function copy(button, value) {
   button.onclick = async () => {
-    if (button.textContent === "Copied") return;
+    if (button.dataset.copied) return;
     const label = button.textContent;
     try {
       await navigator.clipboard.writeText(value);
-      button.textContent = "Copied";
     } catch {
       window.prompt("Copy this text", value);
       return;
     }
-    setTimeout(() => (button.textContent = label), 1500);
+    function feedback(done) {
+      if (button.children.length) {
+        button.firstElementChild.hidden = done;
+        button.lastElementChild.hidden = !done;
+      } else button.textContent = done ? "Copied" : label;
+    }
+    button.dataset.copied = "true";
+    feedback(true);
+    setTimeout(() => {
+      feedback(false);
+      delete button.dataset.copied;
+    }, 1500);
   };
 }
+document
+  .querySelectorAll(".copy")
+  .forEach((button) => copy(button, button.closest(".snippet,.command").querySelector("code").textContent));
+const agents = document.querySelectorAll("[data-agent]");
+agents.forEach(
+  (button) =>
+    (button.onclick = () => {
+      for (const item of agents) {
+        item.setAttribute("aria-pressed", String(item === button));
+        document.getElementById(item.dataset.agent).hidden = item !== button;
+      }
+    }),
+);
 if ($("#side")) {
-  document.querySelectorAll("pre").forEach((el) => {
-    const button = document.createElement("button");
-    button.textContent = el.querySelector(".language-text") ? "Copy prompt" : "Copy";
-    copy(button, el.textContent.trim());
-    el.append(button);
-  });
   copy(
     $("#ask"),
     "Read " +

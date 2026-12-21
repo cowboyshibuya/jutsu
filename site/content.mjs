@@ -1,22 +1,18 @@
 export const url = "https://jutsu.cowboyshibuya.dev";
 export const repo = "https://github.com/cowboyshibuya/jutsu";
 export const description = "A portable toolbox of skills, code and design decisions for coding agents.";
+const codex = `codex plugin marketplace add cowboyshibuya/jutsu
+codex plugin add interface@jutsu`;
+const claude = `/plugin marketplace add cowboyshibuya/jutsu
+/plugin install interface@jutsu`;
+export const install = { codex, claude };
 export const guides = [
   [
     "",
     "Introduction",
     description,
     `
-A sidebar can take days to get right. When the next project starts, your agent should already know how the rows align, how the toggle works and what to test on a phone.
-
-Jutsu keeps those decisions with the implementation. You choose which parts to carry forward.
-
-## What’s inside
-
-- **[Skills](/docs/skills/)** teach an agent how to approach a task. Each folder includes instructions and, where useful, examples and checks.
-- **[Foundations](/docs/foundations/)** give you working code to adapt, from a single button to a Remotion studio.
-- **[Setup](/docs/setup/)** brings your preferred agent configuration to another machine.
-- **[The field guide](/Jutsu.pdf)** explains how the pieces fit together in eight printable pages.
+When you get a sidebar just right, save the details. On the next project your agent can reuse the alignment, shortcuts and mobile behavior while keeping the new product’s look.
 
 ## Start with one task
 
@@ -27,6 +23,13 @@ Jutsu keeps those decisions with the implementation. You choose which parts to c
         "Fix the overflowing project name. Preserve our typography and routes. Verify that icons stay still on hover and Escape closes the drawer.",
       ) +
       `
+## What’s inside
+
+- **[Skills](/docs/skills/)** teach an agent how to approach a task. Each folder includes instructions and, where useful, examples and checks.
+- **[Foundations](/docs/foundations/)** give you working code to adapt, from a single button to a Remotion studio.
+- **[Setup](/docs/setup/)** brings your preferred agent configuration to another machine.
+- **[The field guide](/Jutsu.pdf)** explains how the pieces fit together in eight printable pages.
+
 ## What stays local?
 
 Your project owns its routes, data and visual identity. Keep its exceptions in AGENTS.md or DESIGN.md. A plugin refresh changes the guidance available to your agent. You decide when to [adopt a code change](/docs/updates/).
@@ -53,8 +56,7 @@ Read ${url}/docs/install/ and inspect this project's instructions.
 Run these in a terminal. Skip the first line if the marketplace is already configured.
 
 ~~~sh
-codex plugin marketplace add cowboyshibuya/jutsu
-codex plugin add interface@jutsu
+${install.codex}
 codex plugin list
 ~~~
 
@@ -65,8 +67,7 @@ Start a fresh session and confirm that the skill is available. Repeat on a remot
 Run these inside Claude Code.
 
 ~~~text
-/plugin marketplace add cowboyshibuya/jutsu
-/plugin install interface@jutsu
+${install.claude}
 ~~~
 
 Use \`/plugin\` to check the installation scope. Choose user scope for all your projects or project scope for one repository.
@@ -244,7 +245,7 @@ export const examples = {
   "shell-interactions":
     "Test keyboard focus when a submenu opens inside the mobile drawer. Fix the first broken dismissal.",
   sidebar:
-    "Align the workspace controls with the tabs. Verify the folding rail, keyboard shortcuts and mobile drawer.",
+    "Align the workspace controls with the tabs. Truncate long labels without shifting icons. Test the folding rail, keyboard shortcuts and mobile drawer.",
   "product-video":
     "Storyboard a music-led landscape launch using our existing UI. Render stills at the busiest transitions.",
   "cowboy-mode": "Plan and implement a keyboard-accessible rename action using our existing components.",
@@ -255,4 +256,21 @@ export const examples = {
   showcase: "Show the real search component on the landing page with fixed demo data and one live action.",
   "agent-ready-site":
     "Audit our public documentation for missing server HTML, stale facts and broken canonical URLs.",
+};
+
+export const tasks = {
+  "adaptive-density": "Fit a toolbar on a phone without losing filters",
+  "explicit-titles": "Show the overdue count in the page title",
+  "sortable-tables": "Keep empty values last when sorting invoices",
+  "custom-icons": "Draw an icon that stays sharp at 14 px",
+  "interface-motion": "Animate a page once, even when the data changes",
+  "shell-interactions": "Fix keyboard focus inside a mobile drawer",
+  sidebar: "Keep sidebar icons aligned as labels grow",
+  "product-video": "Turn a product demo into a launch film",
+  "cowboy-mode": "Build a keyboard-accessible rename action",
+  "setup-project": "Adapt Jutsu to an existing project",
+  extract: "Save a page transition for the next project",
+  learn: "Turn a recurring bug into a regression test",
+  showcase: "Let visitors try search on the landing page",
+  "agent-ready-site": "Check that agents can read your docs",
 };
