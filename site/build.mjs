@@ -109,13 +109,20 @@ const brand = (name) =>
   src("docs/brand/whorl/" + name + "-ink.svg")
     .trim()
     .replace("#0c0c0c", "currentColor");
-const logo = brand("logo");
-put(
-  "favicon.svg",
-  brand("mark").replace(
-    "<path",
-    "<style>svg{color:#0c0c0c}@media(prefers-color-scheme:dark){svg{color:white}}</style><path",
-  ),
+// Keep the full-size artwork intact. The small lockup uses a 22px mark and a 3px gap at 80px.
+const logo = `<svg viewBox="0 0 530 146" role="img" aria-label="Jutsu">
+  ${brand("mark").replace("<svg ", '<svg width="146" height="146" ')}
+  ${brand("wordmark").replace("<svg ", '<svg x="163" y="18" width="367" height="111" ')}
+</svg>`;
+const favicon = asset(
+  "favicon",
+  "svg",
+  brand("mark")
+    .replace('viewBox="-1 -1 170 170"', 'viewBox="-12 -12 192 192"')
+    .replace(
+      "<path",
+      "<style>svg{color:#0c0c0c}@media(prefers-color-scheme:dark){svg{color:white}}</style><path",
+    ),
 );
 const icon = (paths) =>
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -179,7 +186,14 @@ ${Object.entries(install)
   )
   .join("")}
 </div>`;
-const featured = ["sidebar", "interface-motion", "custom-icons", "product-video", "learn"]
+const featured = [
+  "interface-cheat-sheet",
+  "sidebar",
+  "interface-motion",
+  "custom-icons",
+  "product-video",
+  "learn",
+]
   .map(
     (id) =>
       `<details><summary>${tasks[id]}<small>${title(id)}</small>${plus}</summary><div>${enhance(marked(prompt(id, examples[id])))}<a href="${link(id)}">Open skill guide ${arrow}</a></div></details>`,
@@ -187,6 +201,10 @@ const featured = ["sidebar", "interface-motion", "custom-icons", "product-video"
   .join("");
 const choices = [
   ["interface-motion", '<path d="M4 17C12 17 10 7 20 7M4 12h3M4 7h6"/>'],
+  [
+    "interface-cheat-sheet",
+    '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 9 2 2 5-5M8 16h8"/>',
+  ],
   ["sidebar", '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16"/>'],
   ["custom-icons", '<circle cx="7" cy="7" r="4"/><path d="M17 3l4 8h-8zM3 14h8v7H3zM17 14v7m-3.5-3.5h7"/>'],
   ["adaptive-density", '<path d="M4 4v16M20 4v16M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>'],
@@ -223,7 +241,7 @@ function render(path, name, summary, body) {
   };
   put(
     path + "index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>${
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} · Jutsu</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${name} · Jutsu"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${canonical}"><link rel="icon" href="${favicon}"><link rel="stylesheet" href="${stylesheet}"><script type="application/ld+json">${JSON.stringify(data)}</script><script>try{document.documentElement.dataset.theme=localStorage.jutsuTheme||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>${
       path === "/" ? `<script>${sequence}</script>` : ""
     }<script defer src="${script}"></script></head><body class="${path === "/" ? "home" : "docs"}">${head}${body}</body></html>`,
   );
@@ -308,7 +326,7 @@ for (const [i, p] of pages.entries()) {
     link(p.id),
     p.name,
     summary,
-    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article class="jutsu-sequence"><h1>${words(p.name)}</h1>${p.lead ? '<p data-arrive="description">' + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source${outbound}</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
+    `<div class="mobile"><button aria-expanded="false" aria-controls="side" id="toggle">☰　${p.name}</button><button class="find" aria-label="Search docs">${search}</button></div><div class="frame wrap"><nav id="side" aria-label="Documentation"><button class="find">${search} Search<kbd>⌘ K</kbd></button>${sidebar}</nav><main><article class="jutsu-sequence" data-guide="${p.id}"><h1>${words(p.name)}</h1>${p.lead ? '<p data-arrive="description">' + p.lead + "</p>" : ""}${html}</article><div class="tools"><button id="ask">Copy AI prompt</button><a href="${repo}/blob/main/${p.path || "site/content.mjs"}">View source${outbound}</a></div><div class="turn">${turn(pages[i - 1], true)}${turn(pages[i + 1])}</div></main><aside>${toc.length ? "On this page" : ""}${toc.join("")}</aside></div><dialog aria-label="Search documentation"><form method="dialog"><input autofocus type="search" aria-label="Search" placeholder="Search documentation"><button>Close</button></form><div id="results"></div></dialog>`,
   );
 }
 put("llms.txt", short);

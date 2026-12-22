@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Jutsu: my setup, foundations and agent skills, for how I work, what I build and what I write.",
-    "version": "0.7.0"
+    "version": "0.8.0"
   },
   "plugins": [
     {
@@ -25,9 +25,10 @@
       "name": "interface",
       "source": "./",
       "strict": false,
-      "version": "0.7.0",
-      "description": "Custom icons, page entrances, anchored menus, content transitions, sidebar behavior, responsive layouts, titles and sortable tables.",
+      "version": "0.8.0",
+      "description": "Interface reviews, custom icons, page entrances, anchored menus, content transitions, sidebar behavior, responsive layouts, titles and sortable tables.",
       "skills": [
+        "./skills/interface/interface-cheat-sheet",
         "./skills/interface/explicit-titles",
         "./skills/interface/adaptive-density",
         "./skills/interface/sortable-tables",

@@ -233,6 +233,8 @@ export function prompt(skill, task) {
   );
 }
 export const examples = {
+  "interface-cheat-sheet":
+    "Review our sign-up flow on mobile and desktop. Test keyboard navigation and invalid submissions. Separate blockers from optional polish and list anything you couldn’t verify.",
   "adaptive-density":
     "Fit our reports toolbar on a phone. Keep every filter reachable and check the longest locale.",
   "explicit-titles":
@@ -259,6 +261,7 @@ export const examples = {
 };
 
 export const tasks = {
+  "interface-cheat-sheet": "Review a flow before release",
   "adaptive-density": "Fit a toolbar on a phone without losing filters",
   "explicit-titles": "Show the overdue count in the page title",
   "sortable-tables": "Keep empty values last when sorting invoices",

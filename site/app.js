@@ -54,7 +54,7 @@ if ($("#side")) {
   const side = $("#side"),
     toggle = $("#toggle"),
     dialog = $("dialog"),
-    input = $("input"),
+    input = $("dialog input"),
     results = $("#results");
   function drawer(open) {
     side.classList.toggle("open", open);
@@ -160,4 +160,49 @@ for (const choice of choices) {
     for (const item of document.querySelectorAll("[data-example]"))
       item.hidden = item.dataset.example !== choice.dataset.skill;
   };
+}
+
+// Enhance the Markdown task list only on the review guide.
+const review = document.querySelector('[data-guide="interface-cheat-sheet"]');
+if (review) {
+  const checks = [...review.querySelectorAll('li > input[type="checkbox"]')];
+  const storageKey = "jutsu:review:v1";
+  let saved = "";
+  try {
+    saved = sessionStorage.getItem(storageKey) || "";
+  } catch {}
+  checks.forEach((box, index) => {
+    const row = box.parentElement;
+    const label = document.createElement("label");
+    const text = document.createElement("span");
+    box.disabled = false;
+    box.checked = saved[index] === "1";
+    box.remove();
+    text.append(...row.childNodes);
+    label.append(box, text);
+    row.append(label);
+    row.parentElement.classList.add("review-list");
+  });
+  const bar = document.createElement("div");
+  bar.className = "review-progress";
+  const progress = document.createElement("output");
+  const reset = document.createElement("button");
+  reset.textContent = "Reset checklist";
+  bar.append(progress, reset);
+  review.querySelector(".review-list").previousElementSibling.before(bar);
+  function updateReview() {
+    const total = checks.filter((box) => box.checked).length;
+    progress.textContent = total + " of " + checks.length + " reviewed";
+    reset.disabled = !total;
+    try {
+      sessionStorage.setItem(storageKey, checks.map((box) => Number(box.checked)).join(""));
+    } catch {}
+  }
+  review.addEventListener("change", updateReview);
+  reset.onclick = () => {
+    checks.forEach((box) => (box.checked = false));
+    checks[0].focus();
+    updateReview();
+  };
+  updateReview();
 }

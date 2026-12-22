@@ -27,6 +27,7 @@ Keep a habit or decision in a skill, working code in its assets or a foundation,
 | workflow | [`extract`](skills/workflow/extract/SKILL.md) | Capture a proven implementation as a private example with evidence and provenance. |
 | workflow | [`learn`](skills/workflow/learn/SKILL.md) | Reproduce corrections and identify where a regression or local rule belongs. |
 | workflow | [`setup-project`](skills/workflow/setup-project/SKILL.md) | Sets a project up the jutsu way: installs the UI foundation, writes AGENTS.md and DESIGN.md from templates without overwriting, wires the token check, and asks the product's open decisions. |
+| interface | [`interface-cheat-sheet`](skills/interface/interface-cheat-sheet/SKILL.md) | Review a flow before release with checks adapted from Jakub Krehel’s [Interface cheat sheet](https://interfaces.dev/magazine/issues/cheat-sheet). |
 | interface | [`custom-icons`](skills/interface/custom-icons/SKILL.md) | Draw filled SVGs, map entities consistently and check them at real sizes. |
 | interface | [`explicit-titles`](skills/interface/explicit-titles/SKILL.md) | The title states the page's primary fact ("42 shifts this week"); the page name becomes the eyebrow; no description. |
 | interface | [`interface-motion`](skills/interface/interface-motion/SKILL.md) | Page entrances, staggered reveals, origin-aware menus and content swaps. |

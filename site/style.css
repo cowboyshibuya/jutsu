@@ -107,8 +107,8 @@ header .wrap {
 .brand {
   margin-right: auto;
 }
-.brand svg {
-  width: 92px;
+.brand > svg {
+  width: 80px;
 }
 header nav {
   position: absolute;
@@ -914,8 +914,8 @@ form button,
   .repo span {
     display: none;
   }
-  .brand svg {
-    width: 76px;
+  .brand > svg {
+    width: 72px;
   }
   .repo {
     padding: 6px;
@@ -1043,4 +1043,56 @@ form button,
   header nav {
     gap: 10px;
   }
+}
+
+.review-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  color: var(--quiet);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border-block: 1px solid var(--line);
+}
+.review-progress button {
+  min-height: 32px;
+  color: var(--ink);
+}
+.review-progress button:disabled {
+  color: var(--quiet);
+  cursor: default;
+}
+.review-list {
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.review-list li {
+  margin: 0;
+}
+.review-list label {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.review-list input {
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.review-list input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.review-list input:checked + span,
+.review-list input:checked + span strong {
+  color: var(--quiet);
+}
+.review-list + p {
+  font-size: 13px;
 }
