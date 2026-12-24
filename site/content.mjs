@@ -248,6 +248,8 @@ export const examples = {
     "Test keyboard focus when a submenu opens inside the mobile drawer. Fix the first broken dismissal.",
   sidebar:
     "Align the workspace controls with the tabs. Truncate long labels without shifting icons. Test the folding rail, keyboard shortcuts and mobile drawer.",
+  onboarding:
+    "Give our sign-up a workspace step beside a preview of the app. Fill the preview as the person types, keep answers when they go back and check it on a phone.",
   "product-video":
     "Storyboard a music-led landscape launch using our existing UI. Render stills at the busiest transitions.",
   "cowboy-mode": "Plan and implement a keyboard-accessible rename action using our existing components.",
@@ -269,6 +271,7 @@ export const tasks = {
   "interface-motion": "Animate a page once, even when the data changes",
   "shell-interactions": "Fix keyboard focus inside a mobile drawer",
   sidebar: "Keep sidebar icons aligned as labels grow",
+  onboarding: "Set up a workspace beside a preview of the app",
   "product-video": "Turn a product demo into a launch film",
   "cowboy-mode": "Build a keyboard-accessible rename action",
   "setup-project": "Adapt Jutsu to an existing project",

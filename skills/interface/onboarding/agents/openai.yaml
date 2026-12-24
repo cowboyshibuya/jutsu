@@ -1,0 +1,3 @@
+interface:
+  display_name: "Onboarding"
+  short_description: "Build setup steps beside an app that fills in as you type"

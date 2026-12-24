@@ -9,6 +9,7 @@ My portable toolbox for building products. Start with the problem you want to so
 | Draw a new icon or keep an entity recognizable | [Custom icons](skills/interface/custom-icons/SKILL.md) · [See the glyphs](skills/interface/custom-icons/assets/preview.png) |
 | Animate a page, dropdown or context menu | [Interface motion](skills/interface/interface-motion/SKILL.md) · [Watch the preview](skills/interface/interface-motion/assets/preview.mp4) |
 | Reuse the Alabasta sidebar | [Sidebar skill](skills/interface/sidebar/SKILL.md) · [Watch the preview](skills/interface/sidebar/assets/preview.mp4) · [React example](skills/interface/sidebar/assets/sidebar.tsx) |
+| Set up an account or workspace beside a live picture of the app | [Onboarding skill](skills/interface/onboarding/SKILL.md) · [Watch the preview](skills/interface/onboarding/assets/preview.mp4) · [React example](skills/interface/onboarding/assets/example.tsx) |
 | Fix a menu or focus interaction | [Interaction rules](skills/interface/shell-interactions/SKILL.md) · [Layouts](foundations/design-system/layouts/) · [Animations](foundations/design-system/interactions/) |
 | Build my own component package | [Design system](foundations/design-system/README.md) · [Examples](foundations/design-system/examples/) |
 | Add tokens, blocks or checks to an existing app | [UI foundation](foundations/ui/README.md) |
@@ -32,6 +33,7 @@ Keep a habit or decision in a skill, working code in its assets or a foundation,
 | interface | [`explicit-titles`](skills/interface/explicit-titles/SKILL.md) | The title states the page's primary fact ("42 shifts this week"); the page name becomes the eyebrow; no description. |
 | interface | [`interface-motion`](skills/interface/interface-motion/SKILL.md) | Page entrances, staggered reveals, origin-aware menus and content swaps. |
 | interface | [`sidebar`](skills/interface/sidebar/SKILL.md) | Alignment, hover, persistent folds, keyboard shortcuts, the mobile drawer and optional reordering. |
+| interface | [`onboarding`](skills/interface/onboarding/SKILL.md) | First steps on a split screen: the form on one side, the app on the other, running off the window's edge and filling in as the person types. |
 | interface | [`shell-interactions`](skills/interface/shell-interactions/SKILL.md) | Menu placement, focus, keyboard and cross-layer regression checks. |
 | interface | [`adaptive-density`](skills/interface/adaptive-density/SKILL.md) | Less noise as space shrinks, never less power: short labels, metric tiles that drop icons and turn deltas into a coloured arrow, "+ New note" → "+", filters behind one button. |
 | interface | [`sortable-tables`](skills/interface/sortable-tables/SKILL.md) | Every comparable column sorts, with a visible cue; empty values last both ways; paginated tables sort on the server; sort lives in the URL; ••• row actions. |
