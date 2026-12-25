@@ -78,7 +78,7 @@ Copy the entire skill folder from [skills](${repo}/tree/main/skills) into the di
 
 ## Add another group
 
-Replace interface in the install command with workflow, web or content. See the [skill directory](/docs/skills/) to choose a group.
+Replace interface in the install command with workflow, mobile, web or content. See the [skill directory](/docs/skills/) to choose a group.
 `,
   ],
   [
@@ -213,6 +213,10 @@ Add its folder to the correct plugin in [the marketplace](${repo}/blob/main/.cla
     "Foundations",
     "Take the smallest implementation that solves the problem.",
     `
+## Native iOS
+
+Use the [Warm SwiftUI gallery](/docs/mobile/) to try trays, motion and controls. Start with [iOS design](/docs/ios-design/) to adapt them.
+
 ## Product components
 
 Start with the [design system](/docs/design-system/) for React 19 and Tailwind 4. Rename the package to your product scope, set a unique storage prefix and keep brand choices in identity.css. For a single interaction, follow its imports and copy only the pieces it needs.
@@ -233,6 +237,12 @@ export function prompt(skill, task) {
   );
 }
 export const examples = {
+  "ios-review": "Review the gallery trip flow on a compact iPhone and in dark mode. Report reproducible issues and untested states.",
+  "ios-onboarding": "Create a welcome screen for a reading app using sample book cards. Keep the sign-in action visible at large text sizes.",
+  "ios-trays": "Build a two-step edit tray. Keep the draft when going back and dismiss the keyboard on the first outside tap.",
+  "ios-interactions": "Add a travel cost editor with a decimal keypad and note field. Keep the typed amount when switching inputs.",
+  "ios-motion": "Animate the selected filter and the loading button. Keep selection obvious with Reduce Motion on.",
+  "ios-design": "Build a saved trips screen in Warm with an empty state and a populated list. Keep the existing navigation.",
   "interface-cheat-sheet":
     "Review our sign-up flow on mobile and desktop. Test keyboard navigation and invalid submissions. Separate blockers from optional polish and list anything you couldn’t verify.",
   "adaptive-density":
@@ -263,6 +273,12 @@ export const examples = {
 };
 
 export const tasks = {
+  "ios-review": "Review an iPhone flow in the simulator",
+  "ios-onboarding": "Create a native SwiftUI welcome flow",
+  "ios-trays": "Present keyboard-aware SwiftUI trays",
+  "ios-interactions": "Build accessible touch controls in SwiftUI",
+  "ios-motion": "Tune SwiftUI transitions and feedback",
+  "ios-design": "Compose a SwiftUI screen with Warm",
   "interface-cheat-sheet": "Review a flow before release",
   "adaptive-density": "Fit a toolbar on a phone without losing filters",
   "explicit-titles": "Show the overdue count in the page title",

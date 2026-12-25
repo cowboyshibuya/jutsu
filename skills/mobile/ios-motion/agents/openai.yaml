@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Motion"
+  short_description: "Tune SwiftUI transitions and feedback"
+  default_prompt: "Use $ios-motion to help with this task. Animate the selected filter and the loading button. Keep selection obvious with Reduce Motion on."

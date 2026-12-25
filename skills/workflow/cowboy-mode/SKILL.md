@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Cowboy mode
 
-Playbooks live in `playbooks/` beside this file. Taste skills (`explicit-titles`, `adaptive-density`, `sortable-tables`, `custom-icons`, `interface-motion`, `sidebar`, `onboarding`, `shell-interactions`, `showcase` and `agent-ready-site` for public pages) apply whenever a step touches UI; use the ones installed and skip the rest without comment.
+Playbooks live in `playbooks/` beside this file. For native iPhone work, use the installed mobile skills (ios-design, ios-motion, ios-interactions, ios-trays, ios-onboarding and ios-review) as relevant. Adapt browser and desktop checks to the supported simulator or device. Warm is opt-in. For web work, taste skills (`explicit-titles`, `adaptive-density`, `sortable-tables`, `custom-icons`, `interface-motion`, `sidebar`, `onboarding`, `shell-interactions`, `showcase` and `agent-ready-site` for public pages) apply whenever a step touches UI. Use the ones installed and skip the rest without comment.
 
 The project's own instructions (`AGENTS.md`, `CLAUDE.md`, `DESIGN.md`) win over this file. Read their boundaries before the first edit.
 

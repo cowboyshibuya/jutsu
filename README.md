@@ -6,6 +6,7 @@ My portable toolbox for building products. Start with the problem you want to so
 
 | I need to… | Start here |
 | --- | --- |
+| Build a native iPhone app | [Warm foundation and gallery](foundations/mobile/ios/README.md) · [Mobile skills](skills/mobile/) |
 | Draw a new icon or keep an entity recognizable | [Custom icons](skills/interface/custom-icons/SKILL.md) · [See the glyphs](skills/interface/custom-icons/assets/preview.png) |
 | Animate a page, dropdown or context menu | [Interface motion](skills/interface/interface-motion/SKILL.md) · [Watch the preview](skills/interface/interface-motion/assets/preview.mp4) |
 | Reuse the Alabasta sidebar | [Sidebar skill](skills/interface/sidebar/SKILL.md) · [Watch the preview](skills/interface/sidebar/assets/preview.mp4) · [React example](skills/interface/sidebar/assets/sidebar.tsx) |
@@ -37,6 +38,12 @@ Keep a habit or decision in a skill, working code in its assets or a foundation,
 | interface | [`shell-interactions`](skills/interface/shell-interactions/SKILL.md) | Menu placement, focus, keyboard and cross-layer regression checks. |
 | interface | [`adaptive-density`](skills/interface/adaptive-density/SKILL.md) | Less noise as space shrinks, never less power: short labels, metric tiles that drop icons and turn deltas into a coloured arrow, "+ New note" → "+", filters behind one button. |
 | interface | [`sortable-tables`](skills/interface/sortable-tables/SKILL.md) | Every comparable column sorts, with a visible cue; empty values last both ways; paginated tables sort on the server; sort lives in the URL; ••• row actions. |
+| mobile | [`ios-design`](skills/mobile/ios-design/SKILL.md) | Compose a SwiftUI screen with Warm. |
+| mobile | [`ios-motion`](skills/mobile/ios-motion/SKILL.md) | Tune SwiftUI transitions and feedback. |
+| mobile | [`ios-interactions`](skills/mobile/ios-interactions/SKILL.md) | Build accessible touch controls in SwiftUI. |
+| mobile | [`ios-trays`](skills/mobile/ios-trays/SKILL.md) | Present keyboard-aware SwiftUI trays. |
+| mobile | [`ios-onboarding`](skills/mobile/ios-onboarding/SKILL.md) | Create a native SwiftUI welcome flow. |
+| mobile | [`ios-review`](skills/mobile/ios-review/SKILL.md) | Review an iPhone flow in the simulator. |
 | web | [`showcase`](skills/web/showcase/SKILL.md) | Product pages that sell by showing the real product: the app's own components on demo data, one-action demos, a composition per width, plain factual copy. |
 | web | [`agent-ready-site`](skills/web/agent-ready-site/SKILL.md) | A site for people and their assistants: one source of facts, llms.txt, structured data, "Ask AI" on every reading page, and quick starts written as prompts instead of install commands. |
 
@@ -56,6 +63,10 @@ Add the marketplace, then install the groups you want:
 
 ```text
 /plugin install interface --marketplace cowboyshibuya/jutsu
+```
+
+```text
+/plugin install mobile --marketplace cowboyshibuya/jutsu
 ```
 
 ```text

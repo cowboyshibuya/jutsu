@@ -20,6 +20,10 @@ Inspect the product first. For an existing design system adapt only missing piec
 
 For video work use product-video and the [motion examples](../../../foundations/motion/README.md). For standalone UI tokens and blocks follow the registry steps below. Avoid installing two sets of tokens.
 
+## Native iOS
+
+For a SwiftUI app, inspect the Xcode targets, minimum OS, actor isolation and existing theme. Use the [mobile guide](../../../foundations/mobile/ios/README.md) and ios-design for an explicitly chosen Warm direction. Add source files only to the intended app target. Preserve existing components and resolve name collisions before copying. Build the app and exercise the changed flow with ios-review. Skip the web registry for native targets.
+
 ## UI registry
 
 1. **Read the project.** Package manager (from the lockfile), framework, Tailwind version, whether shadcn is set up (`components.json`), existing `AGENTS.md`, `DESIGN.md`, tokens and shared components, the check command, and the git state. Create a work branch.

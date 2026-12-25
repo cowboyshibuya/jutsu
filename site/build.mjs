@@ -20,7 +20,7 @@ const skills = groups.flatMap((g) =>
 );
 const count = skills.length;
 const link = (id) => (id ? "/docs/" + id + "/" : "/docs/");
-const title = (id) => id[0].toUpperCase() + id.slice(1).replaceAll("-", " ");
+const title = (id) => id.startsWith("ios-") ? "iOS " + title(id.slice(4)) : id[0].toUpperCase() + id.slice(1).replaceAll("-", " ");
 const pages = guides.map(([id, name, lead, md]) => ({
   id,
   name,
@@ -71,6 +71,7 @@ pages.splice(4, 0, {
     )
     .join("\n\n"),
 });
+filePage("mobile", "Warm for iOS", "Code", "foundations/mobile/ios/README.md", "Try SwiftUI patterns in a standalone iPhone gallery.");
 for (const { path, id, group } of skills) {
   if (!examples[id] || !tasks[id]) throw Error("Missing example for " + id);
   filePage(id, title(id), title(group), path, tasks[id] + ".");
@@ -250,7 +251,7 @@ render(
   "/",
   "A portable toolbox for coding agents",
   description,
-  `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p data-arrive="description">Give Codex and Claude Code reusable skills for building interfaces, setting up projects and making product videos.</p><div data-arrive="actions" class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
+  `<main class="wrap"><section class="hero"><h1>${words("A toolbox for coding agents")}</h1><p data-arrive="description">Give Codex and Claude Code reusable skills for building web and iOS interfaces, setting up projects and making product videos.</p><div data-arrive="actions" class="actions"><a href="/docs/">Read the docs ${arrow}</a><a href="/docs/skills/">Browse skills</a></div></section>
 ${workspace}
 <section class="examples"><div><h2>Try a skill</h2><a href="/docs/skills/">All ${count} skills ${arrow}</a></div>${featured}</section></main><footer class="wrap"><a href="/docs/skills/">${count} skills</a><a href="/docs/updates/">v${manifest.metadata.version}</a></footer>`,
 );

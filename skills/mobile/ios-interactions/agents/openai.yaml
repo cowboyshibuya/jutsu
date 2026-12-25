@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Interactions"
+  short_description: "Build accessible touch controls in SwiftUI"
+  default_prompt: "Use $ios-interactions to help with this task. Add a travel cost editor with a decimal keypad and note field. Keep the typed amount when switching inputs."

@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Jutsu: my setup, foundations and agent skills, for how I work, what I build and what I write.",
-    "version": "0.9.0"
+    "version": "0.10.0"
   },
   "plugins": [
     {
       "name": "workflow",
       "source": "./",
       "strict": false,
-      "version": "0.5.2",
+      "version": "0.5.3",
       "description": "Set up projects, reuse working examples and keep fixes for recurring mistakes.",
       "skills": [
         "./skills/workflow/cowboy-mode",
@@ -58,6 +58,21 @@
       "description": "Remotion product videos with narrated vertical and music-led landscape workflows.",
       "skills": [
         "./skills/content/product-video"
+      ]
+    },
+    {
+      "name": "mobile",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "description": "Native SwiftUI design, motion, controls, trays, onboarding and iPhone review.",
+      "skills": [
+        "./skills/mobile/ios-design",
+        "./skills/mobile/ios-motion",
+        "./skills/mobile/ios-interactions",
+        "./skills/mobile/ios-trays",
+        "./skills/mobile/ios-onboarding",
+        "./skills/mobile/ios-review"
       ]
     }
   ]

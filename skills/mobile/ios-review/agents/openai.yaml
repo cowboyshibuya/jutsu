@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Review"
+  short_description: "Review an iPhone flow in the simulator"
+  default_prompt: "Use $ios-review to help with this task. Review the gallery trip flow on a compact iPhone and in dark mode. Report reproducible issues and untested states."

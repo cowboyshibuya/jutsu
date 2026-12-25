@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Design"
+  short_description: "Compose a SwiftUI screen with Warm"
+  default_prompt: "Use $ios-design to help with this task. Build a saved trips screen in Warm with an empty state and a populated list. Keep the existing navigation."

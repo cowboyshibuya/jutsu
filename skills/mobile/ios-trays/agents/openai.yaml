@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Trays"
+  short_description: "Present keyboard-aware SwiftUI trays"
+  default_prompt: "Use $ios-trays to help with this task. Build a two-step edit tray. Keep the draft when going back and dismiss the keyboard on the first outside tap."

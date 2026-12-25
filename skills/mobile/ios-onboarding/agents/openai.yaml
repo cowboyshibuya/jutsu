@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Onboarding"
+  short_description: "Create a native SwiftUI welcome flow"
+  default_prompt: "Use $ios-onboarding to help with this task. Create a welcome screen for a reading app using sample book cards. Keep the sign-in action visible at large text sizes."
